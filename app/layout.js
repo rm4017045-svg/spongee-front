@@ -34,6 +34,7 @@ export const metadata = {
 const tajawal = Tajawal({
   weight: ["400", "700"],
   variable: "--font-tajawal",
+  subsets: ["arabic", "latin"],
 });
 
 export default function RootLayout({ children }) {
