@@ -272,8 +272,7 @@ function AuthWrapper({ type }) {
           path: "/",
           maxAge: 3 * 24 * 60 * 60,
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          secure: process.env.NODE_ENV === "production",
-          domain: process.env.NODE_ENV === "production" ? "https://spongee-front.vercel.app" : undefined
+          secure: process.env.NODE_ENV === "production"
         });
       }
   
