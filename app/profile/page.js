@@ -399,12 +399,12 @@ function Profile() {
                         userInfo?.role === "SELLER" ? "opacity-50" : ""
                       }`}
                     >
-                      I want to be a seller
+                      I want to be a partner
                     </label>
                   </div>
                   <p className="mt-2 text-sm text-gray-500">
                     {userInfo?.role === "SELLER"
-                      ? "You are already a seller and cannot return to being a regular user"
+                      ? "You are already a partner and cannot return to being a regular user"
                       : "You can offer and sell your services to others"}
                   </p>
                 </div>
