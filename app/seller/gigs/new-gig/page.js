@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCookies } from "react-cookie";
 import axios from "axios";
 import { categories } from "../../../utils/categories";
-import { saudiCities } from "../../../utils/ukCities";
+import { ukCities } from "../../../utils/ukCities";
 import { ADD_GIG_ROUTE } from "../../../utils/constants";
 
 function Toast({ message, type, onClose }) {
@@ -384,7 +384,7 @@ function CreateGigs() {
                 value={data.selectedLocation}
               >
                 <option value="">اختر المدينة</option>
-                {saudiCities
+                {ukCities
                   .filter((city) => !locations.includes(city))
                   .map((city) => (
                     <option key={city} value={city}>
@@ -502,8 +502,6 @@ function CreateGigs() {
               </div>
             )}
           </div>
-
-         
 
           <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
             <div>
