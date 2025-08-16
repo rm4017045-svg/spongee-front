@@ -20,7 +20,7 @@ export const metadata = {
     site_name: "Spongee",
     images: [
       {
-        url: "/spongee-og.jpg",
+        url: "https://spongee-front-git-main-remoons-projects.vercel.app/spongee-og.jpg",
         width: 1200,
         height: 630,
         alt: "Spongee car wash booking platform",
