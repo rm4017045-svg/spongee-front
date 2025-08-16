@@ -234,26 +234,23 @@ function AuthWrapper({ type }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateFields()) return;
-  
+
     try {
       setIsLoading(true);
       setError("");
-  
+
       const { data } = await axios.post(
         type === "login" ? LOGIN_ROUTE : SIGNUP_ROUTE,
         { email: values.email, password: values.password },
-        { 
-          withCredentials: true,
-          // Add these headers for production
-          headers: {
-            'Content-Type': 'application/json',
-          }
-        }
+        { withCredentials: true }
       );
-  
+
       // Handle signup with email verification
       if (type === "signup" && data.requiresVerification) {
+        // Close current modal
         dispatch({ type: reducerCases.CLOSE_AUTH_MODAL });
+
+        // Set pending user email and show verification modal
         dispatch({
           type: reducerCases.SET_PENDING_USER_EMAIL,
           email: values.email,
@@ -262,29 +259,61 @@ function AuthWrapper({ type }) {
           type: reducerCases.TOGGLE_EMAIL_VERIFICATION_MODAL,
           showEmailVerificationModal: true,
         });
-        return;
+
+        return; // Don't proceed with login flow
       }
-  
+
       // Handle normal login or verified signup
       if (data.jwt) {
-        // Set cookie on frontend as backup (adjust for your domain)
         setCookies("jwt", data.jwt, {
           path: "/",
           maxAge: 3 * 24 * 60 * 60,
-          sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          secure: process.env.NODE_ENV === "production"
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
         });
       }
-  
+
       dispatch({ type: reducerCases.CLOSE_AUTH_MODAL });
-  
+
       if (data.user) {
         dispatch({ type: reducerCases.SET_USER, userInfo: data.user });
       }
-  
+
       router.push("/");
     } catch (err) {
+      console.error("Authentication error:", err);
+      let errorMessage = "Authentication failed. Please try again.";
 
+      if (err.response) {
+        errorMessage =
+          err.response.data?.error ||
+          err.response.data?.message ||
+          errorMessage;
+
+        // Handle specific error cases
+        if (err.response.status === 401) {
+          errorMessage = "Invalid email or password";
+        } else if (err.response.status === 409) {
+          errorMessage = "This email is already registered";
+        } else if (
+          err.response.data?.error === "Please verify your email first"
+        ) {
+          errorMessage = "Please verify your email first";
+          // Show verification modal for unverified users trying to login
+          dispatch({ type: reducerCases.CLOSE_AUTH_MODAL });
+          dispatch({
+            type: reducerCases.SET_PENDING_USER_EMAIL,
+            email: values.email,
+          });
+          dispatch({
+            type: reducerCases.TOGGLE_EMAIL_VERIFICATION_MODAL,
+            showEmailVerificationModal: true,
+          });
+          return;
+        }
+      }
+
+      setError(errorMessage);
     } finally {
       setIsLoading(false);
     }
