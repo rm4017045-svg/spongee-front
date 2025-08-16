@@ -25,26 +25,28 @@ function ResetPassword() {
   });
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const ARABIC_TEXT = {
-    title: "إعادة تعيين كلمة المرور",
-    subtitle: "أدخل كلمة المرور الجديدة لحسابك",
-    newPassword: "كلمة المرور الجديدة",
-    confirmPassword: "تأكيد كلمة المرور",
-    resetPassword: "إعادة تعيين كلمة المرور",
-    backToLogin: "العودة لتسجيل الدخول",
-    loading: "جاري إعادة التعيين...",
-    validating: "جاري التحقق...",
-    showPassword: "إظهار كلمة المرور",
-    hidePassword: "إخفاء كلمة المرور",
-    passwordRequired: "كلمة المرور مطلوبة",
-    confirmPasswordRequired: "تأكيد كلمة المرور مطلوب",
-    weakPassword: "يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل",
-    passwordMismatch: "كلمات المرور غير متطابقة",
-    invalidToken: "رابط إعادة التعيين غير صالح أو منتهي الصلاحية",
-    successTitle: "تم تغيير كلمة المرور بنجاح!",
-    successMessage: "يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة",
-    goToLogin: "تسجيل الدخول",
-    tokenExpired: "انتهت صلاحية الرابط. يرجى طلب رابط جديد.",
+  const ENGLISH_TEXT = {
+    title: "Reset Password",
+    subtitle: "Enter your new password for your account",
+    newPassword: "New Password",
+    confirmPassword: "Confirm Password",
+    resetPassword: "Reset Password",
+    backToLogin: "Back to Login",
+    loading: "Resetting...",
+    validating: "Validating...",
+    showPassword: "Show Password",
+    hidePassword: "Hide Password",
+    passwordRequired: "Password is required",
+    confirmPasswordRequired: "Password confirmation is required",
+    weakPassword: "Password must be at least 6 characters long",
+    passwordMismatch: "Passwords do not match",
+    invalidToken: "Invalid or expired reset link",
+    successTitle: "Password Changed Successfully!",
+    successMessage: "You can now log in using your new password",
+    goToLogin: "Go to Login",
+    tokenExpired: "Link has expired. Please request a new link.",
+    genericError: "An error occurred while resetting the password. Please try again.",
+    invalidLink: "Invalid Link",
   };
 
   useEffect(() => {
@@ -65,13 +67,13 @@ function ResetPassword() {
         setIsValidToken(true);
         setUserEmail(response.data.email);
       } else {
-        setError(ARABIC_TEXT.invalidToken);
+        setError(ENGLISH_TEXT.invalidToken);
       }
     } catch (err) {
       console.error("Token validation error:", err);
       setError(
         err.response?.data?.message || 
-        ARABIC_TEXT.tokenExpired
+        ENGLISH_TEXT.tokenExpired
       );
     } finally {
       setIsValidating(false);
@@ -83,18 +85,18 @@ function ResetPassword() {
     let isValid = true;
 
     if (!password) {
-      errors.password = ARABIC_TEXT.passwordRequired;
+      errors.password = ENGLISH_TEXT.passwordRequired;
       isValid = false;
     } else if (password.length < 6) {
-      errors.password = ARABIC_TEXT.weakPassword;
+      errors.password = ENGLISH_TEXT.weakPassword;
       isValid = false;
     }
 
     if (!confirmPassword) {
-      errors.confirmPassword = ARABIC_TEXT.confirmPasswordRequired;
+      errors.confirmPassword = ENGLISH_TEXT.confirmPasswordRequired;
       isValid = false;
     } else if (password !== confirmPassword) {
-      errors.confirmPassword = ARABIC_TEXT.passwordMismatch;
+      errors.confirmPassword = ENGLISH_TEXT.passwordMismatch;
       isValid = false;
     }
 
@@ -122,7 +124,7 @@ function ResetPassword() {
       const errorMessage = 
         err.response?.data?.message || 
         err.response?.data?.error || 
-        "حدث خطأ أثناء إعادة تعيين كلمة المرور. يرجى المحاولة مرة أخرى.";
+        ENGLISH_TEXT.genericError;
       setError(errorMessage);
     } finally {
       setIsLoading(false);
@@ -149,11 +151,11 @@ function ResetPassword() {
 
   if (isValidating) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center">
         <div className="bg-white rounded-xl shadow-xl p-8 w-full max-w-md">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-pink-500 mx-auto mb-4"></div>
-            <p className="text-gray-600">{ARABIC_TEXT.validating}</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#4419cd] mx-auto mb-4"></div>
+            <p className="text-gray-600">{ENGLISH_TEXT.validating}</p>
           </div>
         </div>
       </div>
@@ -162,19 +164,19 @@ function ResetPassword() {
 
   if (!isValidToken && !isValidating) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-50 to-pink-50 flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-gradient-to-br from-red-50 to-pink-50 flex items-center justify-center">
         <div className="bg-white rounded-xl shadow-xl p-8 w-full max-w-md">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4">
               <FiX className="h-8 w-8 text-red-600" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">رابط غير صالح</h2>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">{ENGLISH_TEXT.invalidLink}</h2>
             {/* <p className="text-gray-600 mb-6">{error}</p> */}
             <button
               onClick={goToLogin}
-              className="w-full py-3 px-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold rounded-lg hover:opacity-90 transition-all"
+              className="w-full py-3 px-4 bg-gradient-to-r from-[#4419cd] to-[#6d28d9] text-white font-semibold rounded-lg hover:opacity-90 transition-all"
             >
-              {ARABIC_TEXT.backToLogin}
+              {ENGLISH_TEXT.backToLogin}
             </button>
           </div>
         </div>
@@ -184,23 +186,23 @@ function ResetPassword() {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center">
         <div className="bg-white rounded-xl shadow-xl p-8 w-full max-w-md">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
               <FiCheck className="h-8 w-8 text-green-600" />
             </div>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">
-              {ARABIC_TEXT.successTitle}
+              {ENGLISH_TEXT.successTitle}
             </h2>
             <p className="text-gray-600 mb-6">
-              {ARABIC_TEXT.successMessage}
+              {ENGLISH_TEXT.successMessage}
             </p>
             <button
               onClick={goToLogin}
               className="w-full py-3 px-4 bg-gradient-to-r from-green-500 to-blue-600 text-white font-semibold rounded-lg hover:opacity-90 transition-all"
             >
-              {ARABIC_TEXT.goToLogin}
+              {ENGLISH_TEXT.goToLogin}
             </button>
           </div>
         </div>
@@ -209,20 +211,20 @@ function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center p-4" dir="rtl">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b bg-gradient-to-r from-pink-500 to-purple-600 text-white">
           <div className="text-center">
             <FiLock className="mx-auto h-8 w-8 mb-2" />
-            <h2 className="text-2xl font-bold">{ARABIC_TEXT.title}</h2>
+            <h2 className="text-2xl font-bold">{ENGLISH_TEXT.title}</h2>
             <p className="text-blue-100 text-sm mt-2">{userEmail}</p>
           </div>
         </div>
 
         <div className="p-6">
           <p className="text-gray-600 text-sm mb-6 text-center">
-            {ARABIC_TEXT.subtitle}
+            {ENGLISH_TEXT.subtitle}
           </p>
 
           {/* Error Message */}
@@ -238,11 +240,11 @@ function ResetPassword() {
               {/* New Password Field */}
               <div>
                 <div className="relative">
-                  <FiLock className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                  <FiLock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <input
                     type={showPassword ? "text" : "password"}
-                    placeholder={ARABIC_TEXT.newPassword}
-                    className={`w-full p-3 pr-10 pl-10 border rounded-lg focus:ring-2 focus:outline-none transition-all
+                    placeholder={ENGLISH_TEXT.newPassword}
+                    className={`w-full p-3 pl-10 pr-10 border rounded-lg focus:ring-2 focus:outline-none transition-all
                       ${
                         fieldErrors.password
                           ? "border-red-500 focus:ring-red-200"
@@ -254,12 +256,12 @@ function ResetPassword() {
                   />
                   <button
                     type="button"
-                    className="absolute inset-y-0 left-3 flex items-center text-gray-500"
+                    className="absolute inset-y-0 right-3 flex items-center text-gray-500"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={
                       showPassword
-                        ? ARABIC_TEXT.hidePassword
-                        : ARABIC_TEXT.showPassword
+                        ? ENGLISH_TEXT.hidePassword
+                        : ENGLISH_TEXT.showPassword
                     }
                   >
                     {showPassword ? <FiEyeOff /> : <FiEye />}
@@ -273,11 +275,11 @@ function ResetPassword() {
               {/* Confirm Password Field */}
               <div>
                 <div className="relative">
-                  <FiLock className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                  <FiLock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <input
                     type={showConfirmPassword ? "text" : "password"}
-                    placeholder={ARABIC_TEXT.confirmPassword}
-                    className={`w-full p-3 pr-10 pl-10 border rounded-lg focus:ring-2 focus:outline-none transition-all
+                    placeholder={ENGLISH_TEXT.confirmPassword}
+                    className={`w-full p-3 pl-10 pr-10 border rounded-lg focus:ring-2 focus:outline-none transition-all
                       ${
                         fieldErrors.confirmPassword
                           ? "border-red-500 focus:ring-red-200"
@@ -289,12 +291,12 @@ function ResetPassword() {
                   />
                   <button
                     type="button"
-                    className="absolute inset-y-0 left-3 flex items-center text-gray-500"
+                    className="absolute inset-y-0 right-3 flex items-center text-gray-500"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={
                       showConfirmPassword
-                        ? ARABIC_TEXT.hidePassword
-                        : ARABIC_TEXT.showPassword
+                        ? ENGLISH_TEXT.hidePassword
+                        : ENGLISH_TEXT.showPassword
                     }
                   >
                     {showConfirmPassword ? <FiEyeOff /> : <FiEye />}
@@ -316,7 +318,7 @@ function ResetPassword() {
                 {isLoading ? (
                   <div className="flex items-center justify-center">
                     <svg
-                      className="animate-spin -mr-1 ml-2 h-5 w-5 text-white"
+                      className="animate-spin -ml-1 mr-2 h-5 w-5 text-white"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -335,10 +337,10 @@ function ResetPassword() {
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                       ></path>
                     </svg>
-                    {ARABIC_TEXT.loading}
+                    {ENGLISH_TEXT.loading}
                   </div>
                 ) : (
-                  ARABIC_TEXT.resetPassword
+                  ENGLISH_TEXT.resetPassword
                 )}
               </button>
 
@@ -348,7 +350,7 @@ function ResetPassword() {
                 onClick={goToLogin}
                 className="w-full py-2 px-4 text-gray-600 hover:text-gray-800 transition-colors text-center"
               >
-                {ARABIC_TEXT.backToLogin}
+                {ENGLISH_TEXT.backToLogin}
               </button>
             </div>
           </form>

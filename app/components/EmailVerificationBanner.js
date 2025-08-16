@@ -39,7 +39,7 @@ function EmailVerificationBanner({ user }) {
         { withCredentials: true }
       );
 
-      setMessage("تم إرسال رمز التحقق بنجاح");
+      setMessage("Verification code sent successfully");
       
       // Show verification modal after resending
       setTimeout(() => {
@@ -48,22 +48,22 @@ function EmailVerificationBanner({ user }) {
       
     } catch (err) {
       console.error("Resend verification error:", err);
-      setMessage("فشل إرسال رمز التحقق");
+      setMessage("Failed to send verification code");
     } finally {
       setIsResending(false);
     }
   };
 
   return (
-    <div className="bg-yellow-50 border-b border-yellow-200 px-4 py-3" dir="rtl">
+    <div className="bg-yellow-50 border-b border-yellow-200 px-4 py-3">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
         <div className="flex items-center">
-          <FiMail className="text-yellow-600 text-lg ml-3" />
+          <FiMail className="text-yellow-600 text-lg mr-3" />
           <div className="flex-1">
             <p className="text-sm text-yellow-800">
-              <span className="font-medium">يرجى تأكيد بريدك الإلكتروني</span>
+              <span className="font-medium">Please verify your email address</span>
               {message && (
-                <span className="mr-2 text-green-700">• {message}</span>
+                <span className="ml-2 text-green-700">• {message}</span>
               )}
             </p>
             <div className="mt-1 flex items-center gap-4">
@@ -71,7 +71,7 @@ function EmailVerificationBanner({ user }) {
                 onClick={handleVerifyClick}
                 className="text-sm text-yellow-800 underline hover:text-yellow-900 font-medium"
               >
-                أدخل رمز التحقق
+                Enter verification code
               </button>
               <button
                 onClick={handleResendCode}
@@ -81,10 +81,10 @@ function EmailVerificationBanner({ user }) {
                 {isResending ? (
                   <>
                     <FiRefreshCw className="animate-spin text-xs" />
-                    جاري الإرسال...
+                    Sending...
                   </>
                 ) : (
-                  "إعادة إرسال الرمز"
+                  "Resend code"
                 )}
               </button>
             </div>
@@ -93,7 +93,7 @@ function EmailVerificationBanner({ user }) {
         <button
           onClick={() => setDismissed(true)}
           className="text-yellow-600 hover:text-yellow-800 transition-colors"
-          aria-label="إغلاق"
+          aria-label="Close"
         >
           <FiX size={18} />
         </button>

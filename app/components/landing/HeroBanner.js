@@ -147,7 +147,7 @@ const HeroBanner = () => {
           </div>
 
           {/* Toggle Advanced Filters */}
-          <div className="flex justify-between items-center mb-4">
+          {/* <div className="flex justify-between items-center mb-4">
             <button
               className="flex items-center gap-2 text-[#7338f1] hover:text-purple-700 text-sm font-medium"
               onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
@@ -166,7 +166,7 @@ const HeroBanner = () => {
                 Clear Filters
               </button>
             )}
-          </div>
+          </div> */}
 
           {/* Advanced Filters */}
           {showAdvancedFilters && (

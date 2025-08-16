@@ -148,7 +148,7 @@ function ForgotPasswordModal() {
               <form onSubmit={handleSubmit}>
                 <div className="mb-6">
                   <div className="relative">
-                    <FiMail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                    <FiMail className="absolute left-3 top-1/2 transform translate-y-[-5px] text-gray-400" />
                     <input
                       type="email"
                       placeholder={ENGLISH_TEXT.emailPlaceholder}

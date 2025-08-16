@@ -21,26 +21,26 @@ function EmailVerificationModal() {
   const [countdown, setCountdown] = useState(0);
   const [initialCodeSent, setInitialCodeSent] = useState(false);
 
-  // Arabic text mapping
-  const ARABIC_TEXT = {
-    title: "تأكيد البريد الإلكتروني",
-    subtitle: "لقد أرسلنا رمز التحقق إلى بريدك الإلكتروني",
-    subtitleSending: "جاري إرسال رمز التحقق إلى بريدك الإلكتروني",
-    codePlaceholder: "أدخل رمز التحقق",
-    verify: "تأكيد",
-    resend: "إعادة إرسال الرمز",
-    resending: "جاري الإرسال...",
-    verifying: "جاري التحقق...",
-    close: "إغلاق",
-    codeRequired: "رمز التحقق مطلوب",
-    invalidCode: "رمز التحقق يجب أن يحتوي على 6 أرقام",
-    checkEmail: "تحقق من بريدك الإلكتروني",
-    resendIn: "يمكنك إعادة الإرسال خلال",
-    seconds: "ثانية",
-    resendSuccess: "تم إرسال رمز جديد بنجاح",
-    verificationSuccess: "تم تأكيد البريد الإلكتروني بنجاح",
-    sendingCode: "جاري إرسال رمز التحقق...",
-    codeSent: "تم إرسال رمز التحقق بنجاح",
+  // English text mapping
+  const ENGLISH_TEXT = {
+    title: "Email Verification",
+    subtitle: "We've sent a verification code to your email",
+    subtitleSending: "Sending verification code to your email",
+    codePlaceholder: "Enter verification code",
+    verify: "Verify",
+    resend: "Resend code",
+    resending: "Sending...",
+    verifying: "Verifying...",
+    close: "Close",
+    codeRequired: "Verification code is required",
+    invalidCode: "Verification code must contain 6 digits",
+    checkEmail: "Check your email",
+    resendIn: "You can resend in",
+    seconds: "seconds",
+    resendSuccess: "New code sent successfully",
+    verificationSuccess: "Email verified successfully",
+    sendingCode: "Sending verification code...",
+    codeSent: "Verification code sent successfully",
   };
 
   // Send initial verification code when modal opens (for login attempts)
@@ -58,13 +58,13 @@ function EmailVerificationModal() {
             { withCredentials: true }
           );
 
-          setSuccess(ARABIC_TEXT.codeSent);
+          setSuccess(ENGLISH_TEXT.codeSent);
           setCountdown(60); // 60 seconds countdown
           setInitialCodeSent(true);
           
         } catch (err) {
           console.error("Initial verification code send error:", err);
-          let errorMessage = "فشل إرسال رمز التحقق";
+          let errorMessage = "Failed to send verification code";
           
           if (err.response?.data?.error) {
             errorMessage = err.response.data.error;
@@ -102,11 +102,11 @@ function EmailVerificationModal() {
 
   const validateCode = () => {
     if (!verificationCode.trim()) {
-      setError(ARABIC_TEXT.codeRequired);
+      setError(ENGLISH_TEXT.codeRequired);
       return false;
     }
     if (!/^\d{6}$/.test(verificationCode.trim())) {
-      setError(ARABIC_TEXT.invalidCode);
+      setError(ENGLISH_TEXT.invalidCode);
       return false;
     }
     return true;
@@ -143,7 +143,7 @@ function EmailVerificationModal() {
         dispatch({ type: reducerCases.SET_USER, userInfo: data.user });
       }
 
-      setSuccess(ARABIC_TEXT.verificationSuccess);
+      setSuccess(ENGLISH_TEXT.verificationSuccess);
       
       // Close modal and redirect after a short delay
       setTimeout(() => {
@@ -153,16 +153,16 @@ function EmailVerificationModal() {
 
     } catch (err) {
       console.error("Email verification error:", err);
-      let errorMessage = "فشل التحقق من البريد الإلكتروني";
+      let errorMessage = "Failed to verify email";
       
       if (err.response?.data?.error) {
         const backendError = err.response.data.error;
         if (backendError.includes("Invalid verification code")) {
-          errorMessage = "رمز التحقق غير صحيح";
+          errorMessage = "Invalid verification code";
         } else if (backendError.includes("expired")) {
-          errorMessage = "انتهت صلاحية رمز التحقق";
+          errorMessage = "Verification code has expired";
         } else if (backendError.includes("already verified")) {
-          errorMessage = "تم تأكيد البريد الإلكتروني مسبقاً";
+          errorMessage = "Email is already verified";
         } else {
           errorMessage = backendError;
         }
@@ -186,13 +186,13 @@ function EmailVerificationModal() {
         { withCredentials: true }
       );
 
-      setSuccess(ARABIC_TEXT.resendSuccess);
+      setSuccess(ENGLISH_TEXT.resendSuccess);
       setCountdown(60); // 60 seconds countdown
       setVerificationCode(""); // Clear current code
       
     } catch (err) {
       console.error("Resend verification error:", err);
-      let errorMessage = "فشل إعادة إرسال الرمز";
+      let errorMessage = "Failed to resend code";
       
       if (err.response?.data?.error) {
         errorMessage = err.response.data.error;
@@ -219,7 +219,7 @@ function EmailVerificationModal() {
   if (!showEmailVerificationModal) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center" dir="rtl">
+    <div className="fixed inset-0 z-[102] flex items-center justify-center">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black opacity-50 backdrop-blur-sm" onClick={closeModal} />
 
@@ -227,12 +227,12 @@ function EmailVerificationModal() {
       <div className="relative z-[101] bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b">
-          <h3 className="text-xl font-bold text-gray-800">{ARABIC_TEXT.title}</h3>
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-400 to-purple-500" />
+          <h3 className="text-xl font-bold text-gray-800">{ENGLISH_TEXT.title}</h3>
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#4419cd] to-[#6d28d9]" />
           <button
             onClick={closeModal}
             className="text-gray-500 hover:text-gray-700 transition-colors"
-            aria-label={ARABIC_TEXT.close}
+            aria-label={ENGLISH_TEXT.close}
           >
             <FiX size={24} />
           </button>
@@ -242,13 +242,13 @@ function EmailVerificationModal() {
           {/* Icon and subtitle */}
           <div className="text-center mb-6">
             <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-              <FiMail className="text-blue-600 text-2xl" />
+              <FiMail className="text-[#4419cd] text-2xl" />
             </div>
             <p className="text-gray-600 text-sm">
-              {isResending && !initialCodeSent ? ARABIC_TEXT.subtitleSending : ARABIC_TEXT.subtitle}
+              {isResending && !initialCodeSent ? ENGLISH_TEXT.subtitleSending : ENGLISH_TEXT.subtitle}
             </p>
             {pendingUserEmail && (
-              <p className="text-blue-600 font-medium mt-2">
+              <p className="text-[#4419cd] font-medium mt-2">
                 {pendingUserEmail}
               </p>
             )}
@@ -256,13 +256,13 @@ function EmailVerificationModal() {
 
           {/* Loading indicator for initial code sending */}
           {isResending && !initialCodeSent && (
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4 rounded">
+            <div className="bg-purple-50 border-l-4 border-[#4419cd] p-4 mb-4 rounded">
               <div className="flex items-center justify-center">
-                <svg className="animate-spin -mr-1 ml-2 h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-[#4419cd]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                <p className="text-blue-700 text-sm">{ARABIC_TEXT.sendingCode}</p>
+                <p className="text-[#4419cd] text-sm">{ENGLISH_TEXT.sendingCode}</p>
               </div>
             </div>
           )}
@@ -289,7 +289,7 @@ function EmailVerificationModal() {
                 <div>
                   <input
                     type="text"
-                    placeholder={ARABIC_TEXT.codePlaceholder}
+                    placeholder={ENGLISH_TEXT.codePlaceholder}
                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 focus:outline-none transition-all text-center text-lg font-mono letter-spacing-wide"
                     value={verificationCode}
                     onChange={handleCodeChange}
@@ -299,28 +299,28 @@ function EmailVerificationModal() {
                     inputMode="numeric"
                   />
                   <p className="text-xs text-gray-500 mt-1 text-center">
-                    {ARABIC_TEXT.checkEmail}
+                    {ENGLISH_TEXT.checkEmail}
                   </p>
                 </div>
 
                 {/* Verify Button */}
                 <button
                   type="submit"
-                  className={`w-full py-3 px-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold rounded-lg shadow-md transition-all
+                  className={`w-full py-3 px-4 bg-gradient-to-r from-[#4419cd] to-[#6d28d9] text-white font-semibold rounded-lg shadow-md transition-all
                     hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
                     ${isLoading ? "opacity-80 cursor-wait" : ""}`}
                   disabled={isLoading}
                 >
                   {isLoading ? (
                     <div className="flex items-center justify-center">
-                      <svg className="animate-spin -mr-1 ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      {ARABIC_TEXT.verifying}
+                      {ENGLISH_TEXT.verifying}
                     </div>
                   ) : (
-                    ARABIC_TEXT.verify
+                    ENGLISH_TEXT.verify
                   )}
                 </button>
 
@@ -328,24 +328,24 @@ function EmailVerificationModal() {
                 <div className="text-center">
                   {countdown > 0 ? (
                     <p className="text-gray-500 text-sm">
-                      {ARABIC_TEXT.resendIn} {countdown} {ARABIC_TEXT.seconds}
+                      {ENGLISH_TEXT.resendIn} {countdown} {ENGLISH_TEXT.seconds}
                     </p>
                   ) : (
                     <button
                       type="button"
                       onClick={handleResendCode}
                       disabled={isResending}
-                      className="text-blue-600 hover:text-blue-800 text-sm font-medium hover:underline transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="text-[#4419cd] hover:text-blue-800 text-sm font-medium hover:underline transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isResending ? (
                         <>
                           <FiRefreshCw className="animate-spin" />
-                          {ARABIC_TEXT.resending}
+                          {ENGLISH_TEXT.resending}
                         </>
                       ) : (
                         <>
                           <FiRefreshCw />
-                          {ARABIC_TEXT.resend}
+                          {ENGLISH_TEXT.resend}
                         </>
                       )}
                     </button>

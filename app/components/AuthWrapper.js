@@ -331,7 +331,7 @@ function AuthWrapper({ type }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[101] flex items-center justify-center">
+    <div className="fixed inset-0 z-[102] flex items-center justify-center">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black opacity-50 backdrop-blur-sm"
@@ -339,7 +339,7 @@ function AuthWrapper({ type }) {
       />
 
       {/* Modal */}
-      <div className="relative z-[101] bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div className="relative z-[102] bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b">
           <h3 className="text-xl font-bold text-gray-800">

@@ -501,8 +501,9 @@ function SearchResults() {
         </div>
       ) : (
         <>
+        <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">Coming soon....</h2>
           {/* Results Grid/List */}
-          <div className={
+          {/* <div className={
             viewMode === 'grid' 
               ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12" 
               : "space-y-6 mb-12"
@@ -514,9 +515,11 @@ function SearchResults() {
                 viewMode={viewMode}
               />
             ))}
-          </div>
+          </div> */}
 
           {/* Pagination */}
+
+          
           {pagination.totalPages > 1 && (
             <div className="flex justify-center items-center gap-2 mt-12">
               <button
