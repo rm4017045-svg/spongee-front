@@ -30,7 +30,7 @@ api.interceptors.response.use(
       // Token expired or invalid
       localStorage.removeItem('jwt');
       // Redirect to login or dispatch logout action
-      window.location.href = '/login';
+      window.location.href = '/';
     }
     return Promise.reject(error);
   }

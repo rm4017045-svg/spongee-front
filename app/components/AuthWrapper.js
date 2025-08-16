@@ -5,7 +5,7 @@ import {
   SIGNUP_ROUTE,
   GOOGLE_LOGIN_ROUTE,
 } from "../utils/constants";
-import axiosConfig from "../utils/axiosConfig";
+import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { FiEye, FiEyeOff, FiX } from "react-icons/fi";
@@ -154,7 +154,7 @@ function AuthWrapper({ type }) {
         throw new Error("No credential received from Google");
       }
 
-      const { data } = await axiosConfig.post(
+      const { data } = await axios.post(
         GOOGLE_LOGIN_ROUTE,
         { token: response.credential },
         { withCredentials: true, timeout: 10000 }
@@ -239,7 +239,7 @@ function AuthWrapper({ type }) {
       setIsLoading(true);
       setError("");
 
-      const { data } = await axiosConfig.post(
+      const { data } = await axios.post(
         type === "login" ? LOGIN_ROUTE : SIGNUP_ROUTE,
         { email: values.email, password: values.password },
         { withCredentials: true }
