@@ -18,6 +18,11 @@ const nextConfig = {
             port: '',
           },
           {
+            protocol: 'https',
+            hostname: '*.vercel.app',
+            port: '',
+          },
+          {
             protocol: 'http',
             hostname: 'localhost',
             port: '5000',
