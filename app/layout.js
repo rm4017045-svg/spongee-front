@@ -5,7 +5,7 @@ import StateProvider from "./context/StateContext";
 import ClientLayout from "./components/ClientLayout";
 
 export const metadata = {
-  metadataBase: new URL('https://spongee.uk'),
+  metadataBase: new URL('https://spongee-front-git-main-remoons-projects.vercel.app'),
   title: "Spongee | Book Discounted Local Car Washes & Manage Services Easily",
   description:
     "Discover Spongee, your mobile-first platform for booking discounted off-peak car washes with local providers. Enjoy seamless customer bookings, partner management, and admin tools for pricing and analytics. Coming soon as a mobile app!",
@@ -16,11 +16,11 @@ export const metadata = {
     title: "Spongee: Book Discounted Car Washes Near You",
     description:
       "Spongee connects you with local car washes offering discounted off-peak services. Book easily, manage partnerships, and enjoy a seamless experience. Mobile app coming soon!",
-    url: "https://www.spongee.uk",
+    url: "https://spongee-front-git-main-remoons-projects.vercel.app",
     site_name: "Spongee",
     images: [
       {
-        url: "https://spongee-front-git-main-remoons-projects.vercel.app/spongee-og.jpg",
+        url: "/spongee-og.jpg",
         width: 1200,
         height: 630,
         alt: "Spongee car wash booking platform",
