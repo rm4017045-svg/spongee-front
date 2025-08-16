@@ -268,9 +268,8 @@ function AuthWrapper({ type }) {
         setCookies("jwt", data.jwt, {
           path: "/",
           maxAge: 3 * 24 * 60 * 60,
-          sameSite: "lax",
-          // secure: process.env.NODE_ENV === "production",
-          secure:false,
+          sameSite: "none",
+          secure: true,
         });
       }
 
