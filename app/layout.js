@@ -10,7 +10,7 @@ export const metadata = {
   description:
     "Discover Spongee, your mobile-first platform for booking discounted off-peak car washes with local providers. Enjoy seamless customer bookings, partner management, and admin tools for pricing and analytics. Coming soon as a mobile app!",
   icons: {
-    icon: [{ url: "/spongee-favi.jpg" }],
+    icon: [{ url: "https://spongee-front.vercel.app/spongee-favi.jpg" }],
   },
   openGraph: {
     title: "Spongee: Book Discounted Car Washes Near You",
