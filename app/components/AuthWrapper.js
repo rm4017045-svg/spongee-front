@@ -67,15 +67,18 @@ function AuthWrapper({ type }) {
     hidePassword: "Hide password",
     forgotPassword: "Forgot password?",
     welcomeBack: "Welcome back! Please enter your credentials",
-    joinUs: "Join us and start your journey"
+    joinUs: "Join us and start your journey",
   };
 
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const { data } = await axios.get(`${process.env.NEXT_PUBLIC_SERVER_URL}/getUserInfo`, {
-          withCredentials: true,
-        });
+        const { data } = await axios.get(
+          `${process.env.NEXT_PUBLIC_SERVER_URL}/getUserInfo`,
+          {
+            withCredentials: true,
+          }
+        );
         if (data.user) {
           dispatch({ type: reducerCases.SET_USER, userInfo: data.user });
         }
@@ -101,7 +104,9 @@ function AuthWrapper({ type }) {
 
           if (!clientId) {
             console.error("Google Client ID not found");
-            setError("Error initializing Google sign-in. Please contact support.");
+            setError(
+              "Error initializing Google sign-in. Please contact support."
+            );
             return;
           }
 
@@ -170,6 +175,16 @@ function AuthWrapper({ type }) {
         { withCredentials: true, timeout: 10000 }
       );
 
+      // ADD THIS: Set JWT token in cookies if returned
+      if (data.jwt) {
+        setCookies("jwt", data.jwt, {
+          path: "/",
+          maxAge: 3 * 24 * 60 * 60,
+          sameSite: "none",
+          secure: true,
+        });
+      }
+
       dispatch({ type: reducerCases.CLOSE_AUTH_MODAL });
 
       if (data.user) {
@@ -222,7 +237,9 @@ function AuthWrapper({ type }) {
           setTimeout(() => document.body.removeChild(tempContainer), 1000);
         } else {
           document.body.removeChild(tempContainer);
-          setError("Google service is currently unavailable. Please try later.");
+          setError(
+            "Google service is currently unavailable. Please try later."
+          );
         }
       }, 100);
     } catch (error) {
@@ -368,9 +385,7 @@ function AuthWrapper({ type }) {
           </button>
         </div>
         <p className="mt-4 text-center text-gray-800">
-          {type === "login"
-            ? ENGLISH_TEXT.welcomeBack
-            : ENGLISH_TEXT.joinUs}
+          {type === "login" ? ENGLISH_TEXT.welcomeBack : ENGLISH_TEXT.joinUs}
         </p>
 
         {/* Error Message */}
