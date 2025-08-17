@@ -23,6 +23,11 @@ const nextConfig = {
             port: '',
           },
           {
+            protocol: 'https',
+            hostname: '*.railway.app',
+            port: '',
+          },
+          {
             protocol: 'http',
             hostname: 'localhost',
             port: '5000',
