@@ -71,11 +71,21 @@ function AuthWrapper({ type }) {
   };
 
   useEffect(() => {
-    if (cookies.jwt) {
-      dispatch({ type: reducerCases.CLOSE_AUTH_MODAL });
-      router.push("/");
-    }
-  }, [cookies, dispatch, router]);
+    const checkAuth = async () => {
+      try {
+        const { data } = await axios.get(`${process.env.NEXT_PUBLIC_SERVER_URL}/getUserInfo`, {
+          withCredentials: true,
+        });
+        if (data.user) {
+          dispatch({ type: reducerCases.SET_USER, userInfo: data.user });
+        }
+      } catch (err) {
+        // Not logged in, do nothing or clear user
+        dispatch({ type: reducerCases.SET_USER, userInfo: undefined });
+      }
+    };
+    checkAuth();
+  }, [dispatch]);
 
   useEffect(() => {
     let mounted = true;
