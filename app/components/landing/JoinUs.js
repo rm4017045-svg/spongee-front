@@ -1,6 +1,6 @@
 export default function JoinUs() {
   return (
-    <div className="bg-gray-50 flex items-center justify-center mt-8 py-16 px-4">
+    <div className="flex items-center justify-center mt-8 py-16 px-4">
       <div className="max-w-4xl w-full text-center lg:text-left flex flex-col lg:flex-row items-center justify-between lg:gap-12">
         {/* Left side - Content */}
         <div className="relative flex-1 max-w-xl lg:pl-8 lg:border-l border-gray-300">
