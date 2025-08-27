@@ -126,7 +126,7 @@ const HeroBanner = () => {
         {/* Advanced Search Container */}
         <div className="rounded-lg p-4 sm:p-6 max-w-4xl text-center">
           <button
-            className="bg-[#fff] text-[#7338f1] py-4 uppercase px-4 sm:px-6 md:px-8 text-sm sm:text-xl font-extrabold rounded-md transition-colors cursor-pointer"
+            className="h-[55px] bg-[#fff] text-[#7338f1] py-4 uppercase px-4 sm:px-6 md:px-8 text-sm sm:text-xl font-extrabold rounded-md transition-colors cursor-pointer"
             onClick={handleSearch}
           >
             Book your wash
