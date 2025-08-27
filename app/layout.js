@@ -1,5 +1,5 @@
 // app/layout.js
-import { Tajawal } from "next/font/google";
+import { Oswald, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import StateProvider from "./context/StateContext";
 import ClientLayout from "./components/ClientLayout";
@@ -31,16 +31,24 @@ export const metadata = {
   },
 };
 
-const tajawal = Tajawal({
-  weight: ["400", "700"],
-  variable: "--font-tajawal",
-  subsets: ["arabic", "latin"],
+// Oswald for headings/titles
+const oswald = Oswald({
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-oswald",
+  subsets: ["latin"],
+});
+
+// Nunito Sans for body text/paragraphs
+const nunitoSans = Nunito_Sans({
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-nunito-sans",
+  subsets: ["latin"],
 });
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" dir="ltr">
-      <body className={`${tajawal.variable} antialiased mb-auto mx-auto w-full`}>
+      <body className={`${oswald.variable} ${nunitoSans.variable} antialiased mb-auto mx-auto w-full`}>
         <StateProvider>
           <ClientLayout>{children}</ClientLayout>
         </StateProvider>

@@ -2,9 +2,8 @@ import HeroBanner from "./components/landing/HeroBanner";
 import PopularServices from "./components/landing/PopularServices";
 import HowItWorks from "./components/landing/HowItWorks";
 import WhySpongee from "./components/landing/WhyUs";
-import FeaturesSection from "./components/landing/Features";
-import TrustedBySection from "./components/landing/TrustedBy";
-import CustomerTestimonials from "./components/landing/Testimonials";
+import JoinUs from "./components/landing/JoinUs";
+import OurStorySection from "./components/landing/OurStorySection";
 
 export default function Home() {
   return (
@@ -14,9 +13,8 @@ export default function Home() {
         <HowItWorks />
         <PopularServices />
         <WhySpongee />
-        <FeaturesSection />
-        <TrustedBySection />
-        <CustomerTestimonials />
+        <JoinUs />
+        <OurStorySection />
       </main>
     </div>
   );

@@ -8,7 +8,7 @@ export default function TrustedBySection() {
     ];
   
     return (
-      <section className="py-12 px-4 bg-[#7338f1]">
+      <section className="py-12 px-4 bg-[#7338f1] mt-[50px]">
         <div className="max-w-7xl mx-auto">
           {/* Container with white background */}
           <div className="bg-white rounded-2xl py-6 px-8 shadow-lg">

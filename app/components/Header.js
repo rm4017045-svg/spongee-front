@@ -19,6 +19,9 @@ function Header() {
   const [navFixed, setNavFixed] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showHowItWorks, setShowHowItWorks] = useState(false);
+  const [showLocations, setShowLocations] = useState(false);
+  const [showDotsMenu, setShowDotsMenu] = useState(false);
   const [{ showLoginModal, showSignupModal, isSeller, userInfo }, dispatch] =
     useStateProvider();
   const { logout } = useLogout();
@@ -80,9 +83,8 @@ function Header() {
   };
 
   useEffect(() => {
-    
     setIsLoaded(true);
-    
+
     if (cookies.jwt && !userInfo) {
       const getUserInfo = async () => {
         try {
@@ -112,7 +114,7 @@ function Header() {
             type: reducerCases.SET_USER,
             userInfo: projectedUserInfo,
           });
-          
+
           if (user.isProfileSet === false) {
             router.push("/profile");
           }
@@ -132,14 +134,28 @@ function Header() {
       e.stopPropagation();
       if (isContextMenuVisible) setIsContextMenuVisible(false);
       if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+      if (showDotsMenu) setShowDotsMenu(false);
     };
-    if (isContextMenuVisible || isMobileMenuOpen) {
+    if (isContextMenuVisible || isMobileMenuOpen || showDotsMenu) {
       window.addEventListener("click", clickListener);
     }
     return () => {
       window.removeEventListener("click", clickListener);
     };
-  }, [isContextMenuVisible, isMobileMenuOpen]);
+  }, [isContextMenuVisible, isMobileMenuOpen, showDotsMenu]);
+
+  // Prevent body scroll when modals are open
+  useEffect(() => {
+    if (showHowItWorks || showLocations) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [showHowItWorks, showLocations]);
 
   const ContextMenuData = [
     {
@@ -160,6 +176,50 @@ function Header() {
     },
   ];
 
+  // Dots menu data for non-logged in users
+  const DotsMenuData = [
+    {
+      name: "FAQs",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        router.push("/faqs");
+      },
+    },
+    {
+      name: "Our Story",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        router.push("/our-story");
+      },
+    },
+    {
+      name: "Log in",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        handleLogin();
+      },
+    },
+    {
+      name: "Sign up",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        handleSignup();
+      },
+    },
+    {
+      name: "For Car wash Partners",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        router.push("/car-wash-partners");
+      },
+    },
+  ];
+
   const NavLinks = () => (
     <>
       {userInfo ? (
@@ -167,13 +227,13 @@ function Header() {
           {/* Seller specific links */}
           {isSeller && (
             <>
-              <Link 
+              <Link
                 href="/seller/gigs/create"
                 className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
               >
                 Create Service
               </Link>
-              <Link 
+              <Link
                 href="/seller/gigs"
                 className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
               >
@@ -181,7 +241,7 @@ function Header() {
               </Link>
             </>
           )}
-          
+
           {/* Orders link for both seller and buyer */}
           <button
             onClick={handleOrdersNavigate}
@@ -189,15 +249,15 @@ function Header() {
           >
             Orders
           </button>
-          
+
           {/* Profile and Logout */}
-          <Link 
+          <Link
             href="/profile"
             className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
           >
             Profile
           </Link>
-          
+
           <button
             onClick={logout}
             className="text-white bg-[#4419cd] ml-3 font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-600"
@@ -207,19 +267,44 @@ function Header() {
         </>
       ) : (
         <>
-          <Button
-            variant="link"
-            className="border ml-3 border-[#4419cd] !text-[#4419cd] rounded-lg font-medium"
-            onClick={handleLogin}
-          >
-            Login
-          </Button>
-          <Button
-            className="!bg-[#4419cd] text-white font-semibold shadow-md hover:shadow-lg transition-all duration-200"
-            onClick={handleSignup}
-          >
-            Sign Up
-          </Button>
+          {/* Three Purple Dots Menu */}
+          <div className="relative">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowDotsMenu(!showDotsMenu);
+              }}
+              className="flex items-center justify-center w-10 h-10 hover:bg-purple-50 rounded-full transition-colors duration-200 ml-3"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                color="#4419cd"
+              >
+                <circle cx="12" cy="6" r="2" fill="currentColor" />
+                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                <circle cx="12" cy="18" r="2" fill="currentColor" />
+              </svg>
+            </button>
+
+            {/* Dots Menu Dropdown */}
+            {showDotsMenu && (
+              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                {DotsMenuData.map((item, index) => (
+                  <button
+                    key={index}
+                    onClick={item.callback}
+                    className="w-full text-left px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-[#4419cd] transition-colors duration-200 font-medium"
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </>
       )}
     </>
@@ -227,17 +312,14 @@ function Header() {
 
   return (
     <>
-      <header 
+      <header
         className={`bg-white text-[#4419cd] py-4 px-6 flex justify-between items-center shadow-lg z-20 transition-all duration-300 ${
-          navFixed ? 'fixed z-[105] top-0 left-0 right-0 shadow-xl' : 'relative'
+          navFixed ? "fixed z-[105] top-0 left-0 right-0 shadow-xl" : "relative"
         }`}
       >
         {/* Logo */}
         <div className="flex items-center">
           <Link href="/">
-            {/* <h1 className="text-3xl font-bold cursor-pointer bg-gradient-to-r from-[#4419cd] to-[#4d1deb] bg-clip-text text-transparent hover:from-purple-600 hover:to-purple-700 transition-all duration-300">
-              SPONGEE
-            </h1> */}
             <Image
               src="/logo.png"
               alt="SPONGEE Logo"
@@ -250,8 +332,24 @@ function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6">
+          {/* How it Works Button */}
+          <button
+            className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+            onClick={() => setShowHowItWorks(true)}
+          >
+            How it works
+          </button>
+
+          {/* Locations Button */}
+          <button
+            className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+            onClick={() => setShowLocations(true)}
+          >
+            Locations
+          </button>
+
           <NavLinks />
-          
+
           {/* User Avatar for logged in users */}
           {userInfo && (
             <div
@@ -282,8 +380,8 @@ function Header() {
         </nav>
 
         {/* Mobile Menu Button */}
-        <Button 
-          variant="ghost" 
+        <Button
+          variant="ghost"
           className="lg:hidden p-2 hover:bg-purple-50 rounded-md transition-colors duration-200"
           onClick={(e) => {
             e.stopPropagation();
@@ -291,20 +389,16 @@ function Header() {
           }}
         >
           <svg
-            xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-black"
+            xmlns="http://www.w3.org/2000/svg"
+            color="#4419cd"
           >
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+            <circle cx="12" cy="6" r="2" fill="currentColor" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+            <circle cx="12" cy="18" r="2" fill="currentColor" />
           </svg>
         </Button>
 
@@ -312,26 +406,318 @@ function Header() {
         {isContextMenuVisible && <ContextMenu data={ContextMenuData} />}
       </header>
 
+      {/* How It Works Full-Page Modal */}
+      {showHowItWorks && (
+        <div className="fixed inset-0 z-[110] bg-black/50  flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto relative">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowHowItWorks(false)}
+              className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full transition-colors duration-200 z-10"
+            >
+              <svg
+                className="w-6 h-6 text-gray-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+
+            <div className="p-8">
+              <div className="text-center mb-8">
+                <h1 className="text-4xl font-bold text-[#4419cd] mb-4">
+                  What is Spongee?
+                </h1>
+                <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+                  <strong>
+                    Spongee is a car wash discovery platform where you get up to
+                    50% off your car wash!
+                  </strong>
+                </p>
+                <p className="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                  Car washes use Spongee to fill empty time slots. You pay a
+                  small booking fee and enjoy a great car wash experience at
+                  half the price.
+                </p>
+              </div>
+
+              <div className="mb-12">
+                <h2 className="text-3xl font-bold text-[#4419cd] mb-8 text-center">
+                  How it Works
+                </h2>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                  {/* Step 1 */}
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                      1
+                    </div>
+                    <h3 className="text-xl font-bold mb-3">
+                      Discover Local Car Washes
+                    </h3>
+                    <p className="text-gray-600">
+                      Use our location/postcode search to find trusted car
+                      washes near you—available at unbeatable off-peak prices.
+                    </p>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                      2
+                    </div>
+                    <h3 className="text-xl font-bold mb-3">
+                      Book in 3 Simple Steps
+                    </h3>
+                    <div className="text-gray-600 space-y-2">
+                      <p>• Choose a time & location</p>
+                      <p>
+                        • Enter your vehicle details (up to 2 cars per booking)
+                      </p>
+                      <p>
+                        • Confirm & pay a small booking fee via Stripe, Apple
+                        Pay, or Google Pay
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Step 3 */}
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                      3
+                    </div>
+                    <h3 className="text-xl font-bold mb-3">Show Up & Shine</h3>
+                    <p className="text-gray-600">
+                      Arrive at your selected car wash on time. Your booking is
+                      already confirmed—just check in and shine.
+                    </p>
+                  </div>
+
+                  {/* Step 4 */}
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                      4
+                    </div>
+                    <h3 className="text-xl font-bold mb-3">Save & Repeat</h3>
+                    <p className="text-gray-600">
+                      Enjoy up to 50% off your car wash. Rate your experience
+                      and rebook in seconds next time.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-purple-50 rounded-lg p-6 text-center">
+                <h3 className="text-2xl font-bold text-[#4419cd] mb-4">
+                  No hidden fees. Just great car washes at half the price.
+                </h3>
+                <Button
+                  className="!bg-[#4419cd] text-white font-semibold px-8 py-3 text-lg shadow-md hover:shadow-lg transition-all duration-200"
+                  onClick={() => setShowHowItWorks(false)}
+                >
+                  Start Booking Now
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Locations Full-Page Modal */}
+      {showLocations && (
+        <div className="fixed inset-0 z-[110] bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto relative">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowLocations(false)}
+              className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full transition-colors duration-200 z-10"
+            >
+              <svg
+                className="w-6 h-6 text-gray-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+
+            <div className="p-8">
+              <div className="text-center mb-8">
+                <h1 className="text-4xl font-bold text-[#4419cd] mb-4">
+                  Our Locations
+                </h1>
+                <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+                  Find quality car washes near you across the UK
+                </p>
+              </div>
+
+              {/* London Section */}
+              <div className="mb-12">
+                <h2 className="text-3xl font-bold text-[#4419cd] mb-6 text-center">
+                  London
+                </h2>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">North London</h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">
+                      North West London
+                    </h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">East London</h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">
+                      Central London
+                    </h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">
+                      South East London
+                    </h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">West London</h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">
+                      South West London
+                    </h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">South London</h3>
+                    <p className="text-gray-600">
+                      Multiple locations available
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-6 text-center hover:bg-purple-100 transition-colors duration-200">
+                    <h3 className="text-xl font-semibold mb-2">
+                      All of London
+                    </h3>
+                    <p className="text-gray-600">View all locations</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Other UK Cities Section */}
+              <div className="mb-8">
+                <h2 className="text-3xl font-bold text-[#4419cd] mb-6 text-center">
+                  More U.K Cities
+                </h2>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[
+                    "Bath",
+                    "Belfast",
+                    "Birmingham",
+                    "Brighton",
+                    "Bristol",
+                    "Cardiff",
+                    "Edinburgh",
+                    "Glasgow",
+                    "Leeds",
+                    "Liverpool",
+                    "Manchester",
+                    "Newcastle upon Tyne",
+                    "Nottingham",
+                    "Oxford",
+                    "Southampton",
+                  ].map((city) => (
+                    <div
+                      key={city}
+                      className="bg-gray-50 rounded-lg p-4 text-center hover:bg-gray-100 transition-colors duration-200"
+                    >
+                      <h3 className="text-lg font-semibold">{city}</h3>
+                      <p className="text-sm text-gray-600">Coming soon</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-purple-50 rounded-lg p-6 text-center">
+                <h3 className="text-2xl font-bold text-[#4419cd] mb-4">
+                  Ready to find a car wash near you?
+                </h3>
+                <Button
+                  className="!bg-[#4419cd] text-white font-semibold px-8 py-3 text-lg shadow-md hover:shadow-lg transition-all duration-200"
+                  onClick={() => setShowLocations(false)}
+                >
+                  Search Locations
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Navigation Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-[101] bg-black/50 bg-opacity-50" onClick={() => setIsMobileMenuOpen(false)}>
-          <div 
+        <div
+          className="lg:hidden fixed inset-0 z-[101] bg-black/50 bg-opacity-50"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <div
             className="absolute top-0 right-0 w-80 h-full bg-white shadow-2xl transform transition-transform duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6">
               <div className="flex justify-between items-center mb-8">
                 <h2 className="text-2xl font-bold text-black">Menu</h2>
-                <button 
+                <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="p-2 hover:bg-purple-50 rounded-full transition-colors duration-200"
                 >
-                  <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                  <svg
+                    className="w-6 h-6 text-black"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    ></path>
                   </svg>
                 </button>
               </div>
-              
+
               {/* User Info in Mobile */}
               {userInfo && (
                 <div className="flex items-center space-x-4 mb-8 p-4 bg-purple-50 rounded-lg">
@@ -346,31 +732,58 @@ function Header() {
                   ) : (
                     <div className="bg-gradient-to-br from-[#7338f1] to-purple-600 h-12 w-12 flex items-center justify-center rounded-full shadow-md">
                       <span className="text-xl text-white font-medium">
-                        {userInfo?.email && userInfo.email.charAt(0).toUpperCase()}
+                        {userInfo?.email &&
+                          userInfo.email.charAt(0).toUpperCase()}
                       </span>
                     </div>
                   )}
                   <div>
-                    <p className="font-medium text-gray-800">{userInfo?.fullName || userInfo?.email}</p>
-                    <p className="text-sm text-black">{isSeller ? 'Beauty Expert' : 'Member'}</p>
+                    <p className="font-medium text-gray-800">
+                      {userInfo?.fullName || userInfo?.email}
+                    </p>
+                    <p className="text-sm text-black">
+                      {isSeller ? "Beauty Expert" : "Member"}
+                    </p>
                   </div>
                 </div>
               )}
-              
+
               {/* Mobile Navigation Links */}
               <nav className="space-y-4 mt-20 text-center">
+                {/* Mobile How it Works */}
+                <button
+                  onClick={() => {
+                    setShowHowItWorks(true);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                >
+                  How it Works
+                </button>
+
+                {/* Mobile Locations */}
+                <button
+                  onClick={() => {
+                    setShowLocations(true);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                >
+                  Locations
+                </button>
+
                 {userInfo ? (
                   <>
                     {isSeller && (
                       <>
-                        <Link 
+                        <Link
                           href="/seller/gigs/create"
                           className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
                           Create Service
                         </Link>
-                        <Link 
+                        <Link
                           href="/seller/gigs"
                           className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                           onClick={() => setIsMobileMenuOpen(false)}
@@ -379,7 +792,7 @@ function Header() {
                         </Link>
                       </>
                     )}
-                    
+
                     <button
                       onClick={() => {
                         handleOrdersNavigate();
@@ -389,15 +802,15 @@ function Header() {
                     >
                       Orders
                     </button>
-                    
-                    <Link 
+
+                    <Link
                       href="/profile"
                       className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       Profile
                     </Link>
-                    
+
                     <button
                       onClick={() => {
                         logout();
@@ -410,32 +823,55 @@ function Header() {
                   </>
                 ) : (
                   <>
+                    {/* Mobile Dots Menu Items for Non-logged Users */}
+                    <button
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        router.push("/faqs");
+                      }}
+                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                    >
+                      FAQs
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        router.push("/our-story");
+                      }}
+                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                    >
+                      Our Story
+                    </button>
+
                     <button
                       onClick={() => {
                         handleLogin();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-white bg-[#4419cd] rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3 text-white bg-main rounded-lg transition-colors duration-200 font-medium"
                     >
-                      Login
+                      Log in
                     </button>
+
                     <button
                       onClick={() => {
                         handleSignup();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-white bg-[#4419cd] rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3 text-white bg-main rounded-lg transition-colors duration-200 font-medium"
                     >
-                      Sign Up
+                      Sign up
                     </button>
+
                     <button
                       onClick={() => {
-                        handleSignup();
                         setIsMobileMenuOpen(false);
+                        router.push("/car-wash-partners");
                       }}
-                      className="block w-full text-left px-4 py-3 bg-[#4419cd] text-white hover:bg-purple-600 rounded-lg transition-colors duration-200 font-medium shadow-md"
+                      className="block w-full text-left px-4 py-3 bg-main text-white  rounded-lg transition-colors duration-200 font-medium shadow-md"
                     >
-                      Join as Partner
+                      For Car wash Partners
                     </button>
                   </>
                 )}
@@ -444,7 +880,7 @@ function Header() {
           </div>
         </div>
       )}
-      
+
       {navFixed && <div className="h-20"></div>}
 
       <AuthModals />

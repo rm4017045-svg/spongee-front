@@ -1,8 +1,39 @@
 @import "tailwindcss";
 
-body {
-  font-family: var(--font-tajawal), sans-serif;
+@theme inline {
+  --color-main: #7338f1;
+  --color-secondary: #7035ee;
 }
+
+
+/* Add these to your globals.css file */
+
+:root {
+  --font-oswald: var(--font-oswald);
+  --font-nunito-sans: var(--font-nunito-sans);
+}
+
+/* Default body font (paragraphs, general text) */
+body {
+  font-family: var(--font-nunito-sans), sans-serif;
+}
+
+/* Headings use Oswald */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 600; /* Adjust as needed */
+}
+
+/* You can also create utility classes for Tailwind */
+.font-oswald {
+  font-family: var(--font-oswald), sans-serif;
+}
+
+.font-nunito-sans {
+  font-family: var(--font-nunito-sans), sans-serif;
+}
+
+
 button {
   cursor: pointer;
 }

@@ -1,35 +1,59 @@
-import { Calendar, CreditCard, Sparkles } from 'lucide-react';
+import { BadgeDollarSign, CalendarDays, CarFront, CircleCheck, Rocket, ShieldCheck } from 'lucide-react';
 
 export default function HowItWorks() {
   const steps = [
     {
       number: 1,
-      title: "Choose Your Wash",
-      description: "Select service, date & time",
-      icon: Calendar,
+      title: "Select Time & Location",
+      description: "PCX - colot",
+      icon: CalendarDays,
       bgColor: "bg-[#7338f1]",
       iconColor: "text-white"
     },
     {
       number: 2,
-      title: "Confirm & Pay",
-      description: "Secure checkout via Stripe",
-      icon: CreditCard,
+      title: "Confirm Details",
+      description: "Enter details",
+      icon: CircleCheck,
       bgColor: "bg-[#7338f1]",
       iconColor: "text-white"
     },
     {
       number: 3,
-      title: "We Wash & You Shine",
-      description: "Your car is pampered by trusted partners",
-      icon: Sparkles,
+      title: "Spongee shine delivered",
+      description: "",
+      icon: CarFront ,
+      bgColor: "bg-[#7338f1]",
+      iconColor: "text-white"
+    },
+    {
+      number: 4,
+      title: "Fast booking",
+      description: "",
+      icon: Rocket,
+      bgColor: "bg-[#7338f1]",
+      iconColor: "text-white"
+    },
+    {
+      number: 5,
+      title: "Trusted professionals",
+      description: "",
+      icon: ShieldCheck,
+      bgColor: "bg-[#7338f1]",
+      iconColor: "text-white"
+    },
+    {
+      number: 6,
+      title: "Affordable Rates",
+      description: "",
+      icon: BadgeDollarSign ,
       bgColor: "bg-[#7338f1]",
       iconColor: "text-white"
     }
   ];
 
   return (
-    <section className="py-16 mt-[100px] px-4 bg-white">
+    <section className="max-w-7xl mx-auto py-16 mt-[100px] px-4 bg-white border-b border-gray-200">
       <div className="max-w-6xl mx-auto">
         {/* Section Title */}
         <h2 className="text-4xl font-bold text-center text-gray-900 mb-16">

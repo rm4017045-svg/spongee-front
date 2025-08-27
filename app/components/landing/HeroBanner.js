@@ -117,17 +117,23 @@ const HeroBanner = () => {
       {/* Content */}
       <div className="z-20 relative w-full max-w-4xl flex justify-center flex-col h-full gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8 lg:px-0 lg:ml-20">
         <h1 className="text-white text-center text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl leading-tight sm:leading-snug font-bold drop-shadow-lg">
-          Your Car&apos;s Cleanest Day Ever
+          Your Car&apos;s Cleanest Secret
         </h1>
         <h3 className="text-white text-center text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-medium drop-shadow-lg">
-          Book in seconds, Shine for hours
+          Book with spongee and get 50% OFF for up to two cars
         </h3>
 
         {/* Advanced Search Container */}
-        <div className="bg-white/95 backdrop-blur-sm rounded-lg p-4 sm:p-6 shadow-2xl max-w-4xl">
+        <div className="rounded-lg p-4 sm:p-6 max-w-4xl text-center">
+          <button
+            className="bg-[#fff] text-[#7338f1] py-4 uppercase px-4 sm:px-6 md:px-8 text-sm sm:text-xl font-extrabold rounded-md transition-colors cursor-pointer"
+            onClick={handleSearch}
+          >
+            Book your wash
+          </button>
           {/* Main Search Bar */}
           <div className="flex align-middle w-full mb-4">
-            <div className="relative flex-grow">
+            {/* <div className="relative flex-grow">
               <Search className="absolute text-gray-500 text-lg sm:text-xl left-3 top-1/2 transform -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -142,8 +148,8 @@ const HeroBanner = () => {
               className="bg-[#7338f1] text-white  px-4 sm:px-6 md:px-8 text-sm sm:text-base font-semibold rounded-r-md transition-colors cursor-pointer"
               onClick={handleSearch}
             >
-              Find a Wash
-            </button>
+              Book your wash
+            </button> */}
           </div>
 
           {/* Toggle Advanced Filters */}
@@ -262,7 +268,7 @@ const HeroBanner = () => {
         </div>
 
         {/* Popular services */}
-        <div className="text-white flex gap-2 sm:gap-3 md:gap-4 items-start sm:flex-row sm:items-center max-w-4xl">
+        {/* <div className="text-white flex gap-2 sm:gap-3 md:gap-4 items-start sm:flex-row sm:items-center max-w-4xl">
           <span className="font-medium whitespace-nowrap text-sm sm:text-base">
             Popular:
           </span>
@@ -277,7 +283,7 @@ const HeroBanner = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </div> */}
       </div>
     </div>
   );
