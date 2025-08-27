@@ -2,12 +2,16 @@ import { HandshakeIcon, LampCeiling, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-
 export async function generateMetadata() {
   return {
     title: "Our Story - Spongee",
     description:
       "Learn about how Spongee started and our mission to revolutionize car washing in the UK.",
+    openGraph: {
+      title: "Our Story - Spongee",
+      description:
+        "Learn about how Spongee started and our mission to revolutionize car washing in the UK.",
+    },
   };
 }
 
