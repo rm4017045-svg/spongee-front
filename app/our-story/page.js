@@ -11,6 +11,18 @@ export async function generateMetadata() {
       title: "Our Story - Spongee",
       description:
         "Learn about how Spongee started and our mission to revolutionize car washing in the UK.",
+      url: "https://spongee-front.vercel.app",
+      site_name: "Spongee",
+      images: [
+        {
+          url: "/spongee-og.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Spongee car wash booking platform",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
     },
   };
 }
