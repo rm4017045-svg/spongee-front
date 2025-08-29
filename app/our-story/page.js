@@ -29,14 +29,14 @@ export async function generateMetadata() {
 
 export default function OurStoryPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white mt-[-10px]">
       {/* Header */}
       <div className="bg-gradient-to-r from-main to-secondary text-white py-16">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center">
+          <h1 className="text-[40px] md:text-[64px] lg:text-5xl xl:text-6xl font-bold mb-4 text-center">
             Our Story
           </h1>
-          <p className="text-xl md:text-2xl text-purple-100 text-center max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl md:text-2xl text-white text-center max-w-3xl mx-auto">
             How a simple frustration led to revolutionizing car care across the
             UK
           </p>
@@ -63,7 +63,7 @@ export default function OurStoryPage() {
                 </em>
               </p>
 
-              <p className="text-2xl text-center italic font-bold text-main">
+              <p className="text-2xl  italic font-bold text-main">
                 So we built one.
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function OurStoryPage() {
 
               {/* Mission Section */}
               <div className="mt-12 bg-gray-50 rounded-lg p-8">
-                <h2 className="text-2xl text-center font-bold text-gray-900 mb-10">
+                <h2 className="text-[28px] md:text-[48px]  text-center font-bold text-gray-900 mb-10">
                   Our Mission
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8">
@@ -129,7 +129,7 @@ export default function OurStoryPage() {
 
               {/* Values Section */}
               <div className="mt-12">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+                <h2 className="text-[28px] md:text-[48px] font-bold text-gray-900 mb-6 text-center">
                   Our Values
                 </h2>
                 <div className="grid md:grid-cols-3 gap-6">
@@ -138,7 +138,7 @@ export default function OurStoryPage() {
                       {/* <span className="text-main text-xl font-bold">
                         🤝
                       </span> */}
-                      <HandshakeIcon className="w-6 h-6 text-main" />
+                      <HandshakeIcon className="w-8 h-8 text-main" />
                     </div>
                     <h3 className="font-semibold text-gray-900 mb-2">
                       Community First
@@ -150,7 +150,7 @@ export default function OurStoryPage() {
                   </div>
                   <div className="text-center p-6">
                     <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <LampCeiling className="w-6 h-6 text-main" />
+                      <LampCeiling className="w-8 h-8 text-main" />
                     </div>
                     <h3 className="font-semibold text-gray-900 mb-2">
                       Innovation
@@ -162,7 +162,7 @@ export default function OurStoryPage() {
                   </div>
                   <div className="text-center p-6">
                     <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <ShieldCheck className="w-6 h-6 text-main" />
+                      <ShieldCheck className="w-8 h-8 text-main" />
                     </div>
                     <h3 className="font-semibold text-gray-900 mb-2">
                       Quality
@@ -179,7 +179,7 @@ export default function OurStoryPage() {
 
           {/* CTA Section */}
           <div className="mt-16 text-center bg-gradient-to-r from-main to-secondary text-white rounded-lg p-8">
-            <h2 className="text-2xl font-bold mb-4">
+            <h2 className="text-[28px] md:text-[48px] font-bold mb-4">
               Ready to join the movement?
             </h2>
             <p className="text-lg mb-6 text-purple-100">
@@ -188,13 +188,13 @@ export default function OurStoryPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/book-wash"
-                className="flex items-center bg-white text-[#7338f1] font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
+                className="flex items-center justify-center text-center bg-white text-[#7338f1] font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
               >
                 Book a Wash
               </Link>
               <Link
                 href="/contact"
-                className="flex items-center border-2 border-white text-white font-semibold py-3 px-8 rounded-lg hover:bg-white hover:text-secondary transition-colors duration-200"
+                className="flex items-center justify-center text-center border-2 border-white text-white font-semibold py-3 px-8 rounded-lg hover:bg-white hover:text-secondary transition-colors duration-200"
               >
                 Get in Touch
               </Link>

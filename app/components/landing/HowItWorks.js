@@ -56,7 +56,7 @@ export default function HowItWorks() {
     <section className="max-w-7xl mx-auto py-16 mt-[100px] px-4 bg-white border-b border-gray-200">
       <div className="max-w-6xl mx-auto">
         {/* Section Title */}
-        <h2 className="text-4xl font-bold text-center text-gray-900 mb-16">
+        <h2 className="text-[28px] md:text-[48px] font-bold text-center text-gray-900 mb-16">
           How It Works
         </h2>
         
@@ -72,7 +72,7 @@ export default function HowItWorks() {
                 </div>
                 
                 {/* Step Number and Title */}
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                <h3 className="font-open-sans text-xl !font-semibold text-gray-900 mb-3">
                   {step.number}. {step.title}
                 </h3>
                 

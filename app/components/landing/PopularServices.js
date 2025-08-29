@@ -136,7 +136,7 @@ function PopularServices() {
 
   return (
     <section className="py-16 mt-[50px] px-4 md:px-12 bg-white relative">
-      <h2 className="text-5xl font-bold text-center mb-12">Popular Car Washes</h2>
+      <h2 className="text-[28px] md:text-[48px] font-bold text-center mb-12">Popular Car Washes</h2>
 
       <div className="relative max-w-7xl mx-auto">
         {/* Left Arrow */}

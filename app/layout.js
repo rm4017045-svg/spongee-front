@@ -1,5 +1,5 @@
 // app/layout.js
-import { Oswald, Nunito_Sans } from "next/font/google";
+import { Abril_Fatface, Open_Sans } from "next/font/google";
 import "./globals.css";
 import StateProvider from "./context/StateContext";
 import ClientLayout from "./components/ClientLayout";
@@ -31,24 +31,24 @@ export const metadata = {
   },
 };
 
-// Oswald for headings/titles
-const oswald = Oswald({
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-oswald",
+// Abril Fatface for headings/titles
+const abrilFatface = Abril_Fatface({
+  weight: ["400"],
+  variable: "--font-abril-fatface",
   subsets: ["latin"],
 });
 
-// Nunito Sans for body text/paragraphs
-const nunitoSans = Nunito_Sans({
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-nunito-sans",
+// Open Sans for body text/paragraphs
+const openSans = Open_Sans({
+  weight: ["300", "400", "500", "600", "700","800"],
+  variable: "--font-open-sans",
   subsets: ["latin"],
 });
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" dir="ltr">
-      <body className={`${oswald.variable} ${nunitoSans.variable} antialiased mb-auto mx-auto w-full`}>
+      <body className={`${abrilFatface.variable} ${openSans.variable} antialiased mb-auto mx-auto w-full`}>
         <StateProvider>
           <ClientLayout>{children}</ClientLayout>
         </StateProvider>

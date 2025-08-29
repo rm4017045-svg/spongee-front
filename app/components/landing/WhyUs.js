@@ -24,7 +24,7 @@ export default function WhySpongee() {
     <section className="py-16 px-4 bg-purple-50">
       <div className="max-w-6xl mx-auto">
         {/* Section Title */}
-        <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-[28px] md:text-[48px] font-bold text-center text-gray-900 mb-12">
           Why Spongee?
         </h2>
 
@@ -46,7 +46,7 @@ export default function WhySpongee() {
               </div>
             ))}
           </div>
-          <div className="flex flex-col sm:flex-row h-[200px] w-full gap-3 justify-center md:justify-end">
+          <div className="flex flex-col sm:flex-row h-[200px] w-full gap-3 justify-center lg:justify-end">
             <button className="bg-white h-full text-[#7338f1] font-semibold py-4 px-8 rounded-2xl transition-colors duration-300 shadow-2xl hover:shadow-xl">
               <div className="text-center">
                 <div className="text-lg">DON THAY</div>

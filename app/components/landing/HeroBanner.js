@@ -116,17 +116,17 @@ const HeroBanner = () => {
       </div>
       {/* Content */}
       <div className="z-20 relative w-full max-w-4xl flex justify-center flex-col h-full gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8 lg:px-0 lg:ml-20">
-        <h1 className="text-white text-center text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl leading-tight sm:leading-snug font-bold drop-shadow-lg">
+        <h1 className="text-white text-center text-[40px] md:text-[64px] lg:text-5xl xl:text-6xl leading-tight sm:leading-snug font-bold drop-shadow-lg">
           Your Car&apos;s Cleanest Secret
         </h1>
-        <h3 className="text-white text-center text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-medium drop-shadow-lg">
+        <h3 className="font-open-sans text-white text-center text-lg sm:text-xl md:text-2xl font-medium drop-shadow-lg">
           Book with spongee and get 50% OFF for up to two cars
         </h3>
 
         {/* Advanced Search Container */}
         <div className="rounded-lg p-4 sm:p-6 max-w-4xl text-center">
           <button
-            className="h-[55px] bg-[#fff] text-[#7338f1] py-4 uppercase px-4 sm:px-6 md:px-8 text-sm sm:text-xl font-extrabold rounded-md transition-colors cursor-pointer"
+            className="h-[55px] bg-[#fff] text-[#7338f1] py-4 uppercase px-4 sm:px-6 md:px-8 text-sm sm:text-xl font-bold rounded-md transition-colors cursor-pointer"
             onClick={handleSearch}
           >
             Book your wash

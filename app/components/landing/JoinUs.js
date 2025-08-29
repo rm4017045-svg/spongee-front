@@ -61,14 +61,14 @@ export default function JoinUs() {
           </div>
 
           {/* Main heading */}
-          <h1 className="text-4xl md:text-5xl  font-bold text-blue-800 mb-6 leading-tight">
+          <h2 className="text-[28px] md:text-[48px] md:text-5xl  font-bold text-blue-800 mb-6 leading-tight">
             Join the spongee revolution for car lovers!
-          </h1>
+          </h2>
 
           {/* Subheading */}
-          <h2 className="text-xl font-bold text-gray-800 mb-4">
+          <h3 className="text-xl font-bold text-gray-800 mb-4">
             Join Spongee, Wash Smarter.
-          </h2>
+          </h3>
 
           {/* Description */}
           <p className="text-gray-600 text-lg mb-6 leading-relaxed">

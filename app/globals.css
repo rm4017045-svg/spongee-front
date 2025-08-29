@@ -5,34 +5,32 @@
   --color-secondary: #7035ee;
 }
 
-
 /* Add these to your globals.css file */
 
 :root {
-  --font-oswald: var(--font-oswald);
-  --font-nunito-sans: var(--font-nunito-sans);
+  --font-abril-fatface: var(--font-abril-fatface);
+  --font-open-sans: var(--font-open-sans);
 }
 
 /* Default body font (paragraphs, general text) */
 body {
-  font-family: var(--font-nunito-sans), sans-serif;
+  font-family: var(--font-open-sans), sans-serif;
 }
 
-/* Headings use Oswald */
+/* Headings use Abril Fatface */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-oswald), sans-serif;
-  font-weight: 600; /* Adjust as needed */
+  font-family: var(--font-abril-fatface), serif;
+  font-weight: 400; /* Abril Fatface only has 400 weight */
 }
 
 /* You can also create utility classes for Tailwind */
-.font-oswald {
-  font-family: var(--font-oswald), sans-serif;
+.font-abril-fatface {
+  font-family: var(--font-abril-fatface), serif;
 }
 
-.font-nunito-sans {
-  font-family: var(--font-nunito-sans), sans-serif;
+.font-open-sans {
+  font-family: var(--font-open-sans), sans-serif;
 }
-
 
 button {
   cursor: pointer;
@@ -163,4 +161,11 @@ select {
   .hero-star-2 img {
     width: 20px !important;
   }
+}
+
+@media screen and (max-width: 1024px) {
+  header{
+    height: 55px !important;
+  }
+  
 }

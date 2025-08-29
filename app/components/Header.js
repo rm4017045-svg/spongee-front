@@ -313,7 +313,7 @@ function Header() {
   return (
     <>
       <header
-        className={`bg-white text-[#4419cd] py-4 px-6 flex justify-between items-center shadow-lg z-20 transition-all duration-300 ${
+        className={`bg-white text-[#4419cd] py-4 px-3 flex justify-between items-center shadow-lg z-20 transition-all duration-300 ${
           navFixed ? "fixed z-[105] top-0 left-0 right-0 shadow-xl" : "relative"
         }`}
       >
@@ -881,7 +881,7 @@ function Header() {
         </div>
       )}
 
-      {navFixed && <div className="h-20"></div>}
+      {navFixed && <div className="h-[64px] lg:h-20"></div>}
 
       <AuthModals />
     </>

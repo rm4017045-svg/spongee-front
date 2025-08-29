@@ -4,7 +4,7 @@ export default function OurStorySection() {
   return (
     <section className="py-16 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto mb-4 border-t border-gray-200">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center">
+        <h2 className="text-[28px] md:text-[48px] font-bold text-gray-900 mb-8 text-center">
           Our Story
         </h2>
         
