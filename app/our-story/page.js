@@ -4,21 +4,21 @@ import Link from "next/link";
 
 export async function generateMetadata() {
   return {
-    title: "Our Story - Spongee",
+    title: "Our Story - spongee",
     description:
-      "Learn about how Spongee started and our mission to revolutionize car washing in the UK.",
+      "Learn about how spongee started and our mission to revolutionize car washing in the UK.",
     openGraph: {
-      title: "Our Story - Spongee",
+      title: "Our Story - spongee",
       description:
-        "Learn about how Spongee started and our mission to revolutionize car washing in the UK.",
+        "Learn about how spongee started and our mission to revolutionize car washing in the UK.",
       url: "https://spongee-front.vercel.app",
-      site_name: "Spongee",
+      site_name: "spongee",
       images: [
         {
           url: "/spongee-og.jpg",
           width: 1200,
           height: 630,
-          alt: "Spongee car wash booking platform",
+          alt: "spongee car wash booking platform",
         },
       ],
       locale: "en_US",
@@ -53,7 +53,7 @@ export default function OurStoryPage() {
             {/* Opening Story */}
             <div className="text-lg md:text-xl space-y-6">
               <p>
-                Spongee began with a real-life frustration—one we&apos;ve all
+                spongee began with a real-life frustration—one we&apos;ve all
                 felt. You need a car wash, but it&apos;s either overpriced,
                 inconvenient, or just not worth the hassle. Meanwhile, local car
                 washes sit empty during their quietest hours, losing out on
@@ -71,7 +71,7 @@ export default function OurStoryPage() {
             {/* Main Story Content */}
             <div className="mt-12 space-y-8 text-lg leading-relaxed">
               <p>
-                Spongee was created by a small team of everyday drivers and
+                spongee was created by a small team of everyday drivers and
                 digital thinkers who wanted to make car care smarter—for
                 everyone. We&apos;re proud to be the UK&apos;s first platform
                 that connects drivers with trusted local car washes at
@@ -84,7 +84,7 @@ export default function OurStoryPage() {
                 supporting local businesses, saving people time and money, and
                 building a more connected, efficient way to care for our
                 vehicles. With smart, location-based bookings and a mobile-first
-                experience, Spongee is here to make car washing effortless,
+                experience, spongee is here to make car washing effortless,
                 affordable, and future-ready.
               </p>
 
@@ -94,7 +94,7 @@ export default function OurStoryPage() {
                   we&apos;re just getting started.
                 </p>
                 <p className="text-lg text-main font-medium">
-                  Welcome to Spongee—your car&apos;s cleanest secret.
+                  Welcome to spongee—your car&apos;s cleanest secret.
                 </p>
               </div>
 
@@ -183,7 +183,7 @@ export default function OurStoryPage() {
               Ready to join the movement?
             </h2>
             <p className="text-lg mb-6 text-purple-100">
-              Experience the future of car care with Spongee today.
+              Experience the future of car care with spongee today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

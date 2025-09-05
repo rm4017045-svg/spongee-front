@@ -1,7 +1,7 @@
 import HeroBanner from "./components/landing/HeroBanner";
 import PopularServices from "./components/landing/PopularServices";
 import HowItWorks from "./components/landing/HowItWorks";
-import WhySpongee from "./components/landing/WhyUs";
+import Whyspongee from "./components/landing/WhyUs";
 import JoinUs from "./components/landing/JoinUs";
 import OurStorySection from "./components/landing/OurStorySection";
 
@@ -12,7 +12,7 @@ export default function Home() {
         <HeroBanner />
         <HowItWorks />
         <PopularServices />
-        <WhySpongee />
+        <Whyspongee />
         <JoinUs />
         <OurStorySection />
       </main>

@@ -136,7 +136,7 @@ function PopularServices() {
 
   return (
     <section className="py-16 mt-[50px] px-4 md:px-12 bg-white relative">
-      <h2 className="text-[28px] md:text-[48px] font-bold text-center mb-12">Popular Car Washes</h2>
+      <h2 className="text-[28px] md:text-[48px] font-bold text-center text-main mb-12">Popular Washes</h2>
 
       <div className="relative max-w-7xl mx-auto">
         {/* Left Arrow */}
@@ -148,7 +148,7 @@ function PopularServices() {
           aria-label="Scroll left"
           aria-hidden={isAtStart}
         >
-          <ChevronLeft size={24} className="text-[#7338f1]" />
+          <ChevronLeft size={24} className="text-second" />
         </button>
 
         {/* Right Arrow */}
@@ -160,7 +160,7 @@ function PopularServices() {
           aria-label="Scroll right"
           aria-hidden={isAtEnd}
         >
-          <ChevronRight size={24} className="text-[#7338f1]" />
+          <ChevronRight size={24} className="text-second" />
         </button>
 
         {/* Scrollable container with hidden scrollbar */}
@@ -182,18 +182,18 @@ function PopularServices() {
             {displayedServices.map((service, index) => (
               <div
                 key={`${service.id}-${index}`}
-                className="card flex-shrink-0 w-72 snap-start bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                className="card flex-shrink-0 w-72 snap-start bg-white rounded-xl cursor-pointer"
               >
-                <div className="h-40 bg-gray-100 relative rounded-t-xl overflow-hidden">
+                <div className="h-40 bg-gray-100 relative rounded-lg overflow-hidden">
                   <div
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url('${service.image}')` }}
                   />
                 </div>
-                <div className="p-4">
+                <div className="py-4">
                   <div className="flex items-center gap-1 mb-1">
-                    <Star size={16} className="text-[#7338f1] fill-current" />
-                    <span className="font-semibold text-sm text-[#7338f1]">
+                    <Star size={16} className="text-second fill-current" />
+                    <span className="font-semibold text-sm text-second">
                       {service.rating}
                     </span>
                     <span className="text-gray-500 text-sm">
@@ -206,7 +206,7 @@ function PopularServices() {
                   <div className="flex items-center gap-1">
                     <MapPin
                       size={16}
-                      className="text-[#7338f1]"
+                      className="text-second"
                     />
                     <span className="text-gray-800 text-sm font-medium">
                       {service.location}
@@ -215,12 +215,15 @@ function PopularServices() {
                   <div className="flex items-center gap-1">
                     <Banknote
                       size={16}
-                      className="text-[#7338f1]"
+                      className="text-second"
                     />
                     <span className="text-gray-800 text-base font-semibold">
                       {service.price}
                     </span>
                   </div>
+                  <button className="bg-third mt-2 px-4 py-2 text-white rounded-md">
+                    Book Now
+                  </button>
                 </div>
               </div>
             ))}

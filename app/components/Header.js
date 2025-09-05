@@ -274,7 +274,7 @@ function Header() {
                 e.stopPropagation();
                 setShowDotsMenu(!showDotsMenu);
               }}
-              className="flex items-center justify-center w-10 h-10 hover:bg-purple-50 rounded-full transition-colors duration-200 ml-3"
+              className="flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-200 ml-3"
             >
               <svg
                 width="24"
@@ -282,7 +282,7 @@ function Header() {
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                color="#4419cd"
+                color="#fff"
               >
                 <circle cx="12" cy="6" r="2" fill="currentColor" />
                 <circle cx="12" cy="12" r="2" fill="currentColor" />
@@ -313,28 +313,32 @@ function Header() {
   return (
     <>
       <header
-        className={`bg-white text-[#4419cd] py-4 px-3 flex justify-between items-center shadow-lg z-20 transition-all duration-300 ${
-          navFixed ? "fixed z-[105] top-0 left-0 right-0 shadow-xl" : "relative"
-        }`}
+        className={`bg-gradient-to-r from-main to-seventh text-white py-4 px-4 flex justify-between items-center z-20 transition-all duration-300 `}
       >
         {/* Logo */}
         <div className="flex items-center">
           <Link href="/">
             <Image
-              src="/logo.png"
+              src="/logo-neww.png"
               alt="SPONGEE Logo"
-              width={60}
-              height={60}
+              width={35}
+              height={35}
               className="cursor-pointer"
             />
           </Link>
+          <span className="text-3xl text-white font-medium ml-3 [letter-spacing:1px] pb-1">spongee</span>
         </div>
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6">
           {/* How it Works Button */}
           <button
-            className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
+          >
+            About us
+          </button>
+          <button
+            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
             onClick={() => setShowHowItWorks(true)}
           >
             How it works
@@ -342,10 +346,15 @@ function Header() {
 
           {/* Locations Button */}
           <button
-            className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
             onClick={() => setShowLocations(true)}
           >
             Locations
+          </button>
+          <button
+            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
+          >
+            FAQs
           </button>
 
           <NavLinks />
@@ -382,7 +391,7 @@ function Header() {
         {/* Mobile Menu Button */}
         <Button
           variant="ghost"
-          className="lg:hidden p-2 hover:bg-purple-50 rounded-md transition-colors duration-200"
+          className="lg:hidden p-2 rounded-md transition-colors duration-200"
           onClick={(e) => {
             e.stopPropagation();
             setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -394,11 +403,11 @@ function Header() {
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            color="#4419cd"
+            color="#fff"
           >
-            <circle cx="12" cy="6" r="2" fill="currentColor" />
-            <circle cx="12" cy="12" r="2" fill="currentColor" />
-            <circle cx="12" cy="18" r="2" fill="currentColor" />
+            <circle cx="12" cy="6" r="2" fill="#fff" />
+            <circle cx="12" cy="12" r="2" fill="#fff" />
+            <circle cx="12" cy="18" r="2" fill="#fff" />
           </svg>
         </Button>
 
@@ -433,16 +442,16 @@ function Header() {
             <div className="p-8">
               <div className="text-center mb-8">
                 <h1 className="text-4xl font-bold text-[#4419cd] mb-4">
-                  What is Spongee?
+                  What is spongee?
                 </h1>
                 <p className="text-xl text-gray-700 max-w-3xl mx-auto">
                   <strong>
-                    Spongee is a car wash discovery platform where you get up to
+                    spongee is a car wash discovery platform where you get up to
                     50% off your car wash!
                   </strong>
                 </p>
                 <p className="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
-                  Car washes use Spongee to fill empty time slots. You pay a
+                  Car washes use spongee to fill empty time slots. You pay a
                   small booking fee and enjoy a great car wash experience at
                   half the price.
                 </p>
@@ -881,7 +890,7 @@ function Header() {
         </div>
       )}
 
-      {navFixed && <div className="h-[64px] lg:h-20"></div>}
+      {/* {navFixed && <div className="h-[64px] lg:h-20"></div>} */}
 
       <AuthModals />
     </>
