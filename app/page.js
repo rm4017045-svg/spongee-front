@@ -7,7 +7,7 @@ import OurStorySection from "./components/landing/OurStorySection";
 
 export default function Home() {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <main>
         <HeroBanner />
         <HowItWorks />

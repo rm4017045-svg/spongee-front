@@ -17,11 +17,11 @@ export default function OurStorySection() {
           />
         </div>
         <div>
-          <h2 className="text-[28px] md:text-[48px] font-bold text-main mb-8 text-left">
+          <h2 className="text-[28px] md:text-[48px] font-bold text-main mb-8 text-center md:text-left">
             Our Story
           </h2>
 
-          <div className="prose prose-lg text-left max-w-none text-gray-800 leading-relaxed">
+          <div className="prose prose-lg  max-w-none text-gray-800 leading-relaxed text-center md:text-left">
             <p className="text-lg md:text-xl mb-6 ![line-height:1.6]">
               <span className="font-semibold">
                 spongee began with a real-life frustration—one
@@ -36,7 +36,7 @@ export default function OurStorySection() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col md:flex-row items-center gap-4">
             <Link
               href="/our-story"
               className="inline-block bg-[#6b1cf3] hover:bg-purple-600 text-white font-semibold py-3 px-8 rounded-md transition-colors duration-200 shadow-md hover:shadow-lg"
