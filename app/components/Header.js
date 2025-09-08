@@ -17,7 +17,7 @@ function Header() {
   const [cookies] = useCookies();
   const router = useRouter();
   const [navFixed, setNavFixed] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const [showLocations, setShowLocations] = useState(false);
@@ -260,7 +260,7 @@ function Header() {
 
           <button
             onClick={logout}
-            className="text-white bg-[#4419cd] ml-3 font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-600"
+            className="text-white bg-second ml-3 font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-600"
           >
             Logout
           </button>
@@ -297,7 +297,7 @@ function Header() {
                   <button
                     key={index}
                     onClick={item.callback}
-                    className="w-full text-left px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-[#4419cd] transition-colors duration-200 font-medium"
+                    className="w-full text-left px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-second transition-colors duration-200 font-medium"
                   >
                     {item.name}
                   </button>
@@ -389,9 +389,9 @@ function Header() {
         </nav>
 
         {/* Mobile Menu Button */}
-        <Button
+        <button
           variant="ghost"
-          className="lg:hidden p-2 rounded-md transition-colors duration-200"
+          className="lg:hidden p-2 rounded-md transition-colors duration-200 hover:bg-none"
           onClick={(e) => {
             e.stopPropagation();
             setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -409,7 +409,7 @@ function Header() {
             <circle cx="12" cy="12" r="2" fill="#fff" />
             <circle cx="12" cy="18" r="2" fill="#fff" />
           </svg>
-        </Button>
+        </button>
 
         {/* Context Menu */}
         {isContextMenuVisible && <ContextMenu data={ContextMenuData} />}
@@ -441,16 +441,16 @@ function Header() {
 
             <div className="p-8">
               <div className="text-center mb-8">
-                <h1 className="text-4xl font-bold text-[#4419cd] mb-4">
+                <h1 className="text-4xl font-bold text-second mb-4">
                   What is spongee?
                 </h1>
-                <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+                <p className="text-xl text-gray-900 max-w-3xl mx-auto">
                   <strong>
                     spongee is a car wash discovery platform where you get up to
                     50% off your car wash!
                   </strong>
                 </p>
-                <p className="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                <p className="text-lg text-gray-700 mt-4 max-w-3xl mx-auto">
                   Car washes use spongee to fill empty time slots. You pay a
                   small booking fee and enjoy a great car wash experience at
                   half the price.
@@ -458,14 +458,14 @@ function Header() {
               </div>
 
               <div className="mb-12">
-                <h2 className="text-3xl font-bold text-[#4419cd] mb-8 text-center">
+                <h2 className="text-3xl font-bold text-second mb-8 text-center">
                   How it Works
                 </h2>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
                   {/* Step 1 */}
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                    <div className="w-16 h-16 bg-second text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                       1
                     </div>
                     <h3 className="text-xl font-bold mb-3">
@@ -479,7 +479,7 @@ function Header() {
 
                   {/* Step 2 */}
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                    <div className="w-16 h-16 bg-second text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                       2
                     </div>
                     <h3 className="text-xl font-bold mb-3">
@@ -499,7 +499,7 @@ function Header() {
 
                   {/* Step 3 */}
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                    <div className="w-16 h-16 bg-second text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                       3
                     </div>
                     <h3 className="text-xl font-bold mb-3">Show Up & Shine</h3>
@@ -511,7 +511,7 @@ function Header() {
 
                   {/* Step 4 */}
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-[#4419cd] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                    <div className="w-16 h-16 bg-second text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                       4
                     </div>
                     <h3 className="text-xl font-bold mb-3">Save & Repeat</h3>
@@ -524,11 +524,11 @@ function Header() {
               </div>
 
               <div className="bg-purple-50 rounded-lg p-6 text-center">
-                <h3 className="text-2xl font-bold text-[#4419cd] mb-4">
+                <h3 className="text-2xl font-bold text-second mb-4">
                   No hidden fees. Just great car washes at half the price.
                 </h3>
                 <Button
-                  className="!bg-[#4419cd] text-white font-semibold px-8 py-3 text-lg shadow-md hover:shadow-lg transition-all duration-200"
+                  className="!bg-second text-white font-semibold px-8 py-3 text-lg shadow-md hover:shadow-lg transition-all duration-200"
                   onClick={() => setShowHowItWorks(false)}
                 >
                   Start Booking Now
@@ -565,7 +565,7 @@ function Header() {
 
             <div className="p-8">
               <div className="text-center mb-8">
-                <h1 className="text-4xl font-bold text-[#4419cd] mb-4">
+                <h1 className="text-4xl font-bold text-second mb-4">
                   Our Locations
                 </h1>
                 <p className="text-xl text-gray-700 max-w-3xl mx-auto">
@@ -575,7 +575,7 @@ function Header() {
 
               {/* London Section */}
               <div className="mb-12">
-                <h2 className="text-3xl font-bold text-[#4419cd] mb-6 text-center">
+                <h2 className="text-3xl font-bold text-second mb-6 text-center">
                   London
                 </h2>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -646,7 +646,7 @@ function Header() {
 
               {/* Other UK Cities Section */}
               <div className="mb-8">
-                <h2 className="text-3xl font-bold text-[#4419cd] mb-6 text-center">
+                <h2 className="text-3xl font-bold text-second mb-6 text-center">
                   More U.K Cities
                 </h2>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -679,11 +679,11 @@ function Header() {
               </div>
 
               <div className="bg-purple-50 rounded-lg p-6 text-center">
-                <h3 className="text-2xl font-bold text-[#4419cd] mb-4">
+                <h3 className="text-2xl font-bold text-second mb-4">
                   Ready to find a car wash near you?
                 </h3>
                 <Button
-                  className="!bg-[#4419cd] text-white font-semibold px-8 py-3 text-lg shadow-md hover:shadow-lg transition-all duration-200"
+                  className="!bg-second text-white font-semibold px-8 py-3 text-lg shadow-md hover:shadow-lg transition-all duration-200"
                   onClick={() => setShowLocations(false)}
                 >
                   Search Locations
@@ -858,7 +858,7 @@ function Header() {
                         handleLogin();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-white bg-main rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3 text-white bg-second rounded-lg transition-colors duration-200 font-medium"
                     >
                       Log in
                     </button>
@@ -868,7 +868,7 @@ function Header() {
                         handleSignup();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-white bg-main rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3 text-white bg-second rounded-lg transition-colors duration-200 font-medium"
                     >
                       Sign up
                     </button>
@@ -878,7 +878,7 @@ function Header() {
                         setIsMobileMenuOpen(false);
                         router.push("/car-wash-partners");
                       }}
-                      className="block w-full text-left px-4 py-3 bg-main text-white  rounded-lg transition-colors duration-200 font-medium shadow-md"
+                      className="block w-full text-left px-4 py-3 bg-second text-white  rounded-lg transition-colors duration-200 font-medium shadow-md"
                     >
                       For Car wash Partners
                     </button>

@@ -18,7 +18,7 @@ export default function JoinUs() {
           </h3>
 
           {/* Description */}
-          <p className="text-white font-light text-lg mb-6 leading-relaxed">
+          <p className="text-white font-[400] text-lg mb-6 leading-relaxed">
             Sign up to unlock unbeatable off-peak prices and book trusted local
             car washes for half the cost. Smart. Seamless. Sparkling.
           </p>

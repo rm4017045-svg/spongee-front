@@ -31,8 +31,8 @@ export default function OurStoryPage() {
   return (
     <div className="min-h-screen bg-white mt-[-10px]">
       {/* Header */}
-      <div className="bg-gradient-to-r from-main to-secondary text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 md:px-8">
+      <div className="bg-gradient-to-r from-main to-seventh text-white py-16">
+        <div className="max-w-6xl mx-auto px-4 md:px-8">
           <h1 className="text-[40px] md:text-[64px] lg:text-5xl xl:text-6xl font-bold mb-4 text-center">
             Our Story
           </h1>
@@ -45,7 +45,7 @@ export default function OurStoryPage() {
 
       {/* Main Content */}
       <div className="py-16 px-4 md:px-8">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="w-full mb-4 flex justify-center">
             <Image src="/story.png" alt="purple car" width={200} height={200} />
           </div>
@@ -100,7 +100,7 @@ export default function OurStoryPage() {
 
               {/* Mission Section */}
               <div className="mt-12 bg-gray-50 rounded-lg p-8">
-                <h2 className="text-[28px] md:text-[48px]  text-center font-bold text-gray-900 mb-10">
+                <h2 className="text-[28px] md:text-[48px]  text-center font-bold text-main mb-10">
                   Our Mission
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8">
@@ -129,7 +129,7 @@ export default function OurStoryPage() {
 
               {/* Values Section */}
               <div className="mt-12">
-                <h2 className="text-[28px] md:text-[48px] font-bold text-gray-900 mb-6 text-center">
+                <h2 className="text-[28px] md:text-[48px] font-bold text-main mb-6 text-center">
                   Our Values
                 </h2>
                 <div className="grid md:grid-cols-3 gap-6">
@@ -178,7 +178,7 @@ export default function OurStoryPage() {
           </div>
 
           {/* CTA Section */}
-          <div className="mt-16 text-center bg-gradient-to-r from-main to-secondary text-white rounded-lg p-8">
+          <div className="mt-16 text-center bg-gradient-to-r from-second to-seventh text-white rounded-lg p-8">
             <h2 className="text-[28px] md:text-[48px] font-bold mb-4">
               Ready to join the movement?
             </h2>

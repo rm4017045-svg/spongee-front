@@ -35,7 +35,7 @@ function Footer() {
       </div>
       
       <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-gray-700">
-        <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div className="flex flex-col-reverse gap-5 md:flex-row justify-between items-center space-y-4 md:space-y-0 text-center">
           <p className="text-gray-400">© 2025 spongee UK Ltd. All rights reserved</p>
           
           <div className="flex space-x-6">

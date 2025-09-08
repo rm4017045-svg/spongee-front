@@ -21,6 +21,7 @@
 /* Default body font (paragraphs, general text) */
 body {
   font-family: var(--font-open-sans), sans-serif;
+  overflow-x: hidden !important;
 }
 
 /* Headings use Abril Fatface */
@@ -131,6 +132,10 @@ select {
   padding-top: 0; /* pt-0 */
 }
 
+.shadow-card {
+  box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 5px;
+}
+
 @media (max-width: 768px) {
   .hero-car {
     bottom: -105px !important;
@@ -179,6 +184,7 @@ select {
 }
 
 .how-it-works-card {
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 5px;
+
   @apply rounded-lg p-6;
 }

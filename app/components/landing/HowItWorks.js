@@ -31,8 +31,10 @@ export default function HowItWorks() {
 
   return (
     <section className="relative max-w-7xl mx-auto py-16 mt-[100px] px-4">
-      <div className="absolute bottom-[5%] left-[-35%] inset-0 -z-10 bg-[radial-gradient(circle_at_bottom_left,_#dcd8fd,_transparent_50%)] blur-3xl"></div>
-      <div className="absolute bottom-[5%] left-[-35%] inset-0 -z-10 bg-[radial-gradient(circle_at_bottom_left,_#dcd8fd,_transparent_50%)] blur-3xl transform rotate-180"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 translate-x-1/2 -translate-y-1/2 -z-10 bg-[radial-gradient(circle,_#c3c1f9_0%,_transparent_70%)] blur-3xl"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 translate-x-1/2 -translate-y-1/2 -z-10 bg-[radial-gradient(circle,_#c3c1f9_0%,_transparent_70%)] blur-3xl"></div>
+
+      {/* Top Left Corner Shadow */}
 
       <div className="max-w-6xl mx-auto">
         {/* Section Title */}
@@ -41,9 +43,16 @@ export default function HowItWorks() {
         </h2>
 
         {/* Steps Grid */}
-        <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
+        <div className="relative grid md:grid-cols-3 gap-12 lg:gap-16">
+
+          {/* Bottom Left Corner Shadow */}
+          <div className="absolute bottom-0 left-0 w-96 h-96 -translate-x-1/2 translate-y-1/2 z-10 bg-[radial-gradient(circle,_#c3c1f9_0%,_transparent_90%)] blur-3xl"></div>
+
           {steps.map((step, index) => (
-            <div key={index} className="text-center group how-it-works-card">
+            <div
+              key={index}
+              className="text-center bg-white group how-it-works-card z-11"
+            >
               {/* Number Circle */}
               <div className="w-16 h-16 bg-eighth rounded-full flex items-center justify-center mx-auto mb-6 transition-transform duration-300 group-hover:scale-110">
                 <span className="text-white text-2xl font-bold">
