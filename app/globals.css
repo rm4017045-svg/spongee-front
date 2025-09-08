@@ -188,3 +188,16 @@ select {
 
   @apply rounded-lg p-6;
 }
+
+
+@media screen and (max-width:500px) {
+
+  .logo-container img{
+    width: 25px;
+    height: 25px;
+  }
+  .logo-container span{
+   font-size: 20px;
+  }
+
+}

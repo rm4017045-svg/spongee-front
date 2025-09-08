@@ -316,7 +316,7 @@ function Header() {
         className={`bg-gradient-to-r from-main to-seventh text-white py-4 px-4 flex justify-between items-center z-20 transition-all duration-300 `}
       >
         {/* Logo */}
-        <div className="flex items-center">
+        <div className="logo-container flex items-center">
           <Link href="/">
             <Image
               src="/logo-neww.png"
