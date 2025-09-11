@@ -164,7 +164,7 @@ function ResetPassword() {
 
   if (!isValidToken && !isValidating) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-main/10 to-seventh/10 flex items-center justify-center">
         <div className="bg-white rounded-xl shadow-xl p-8 w-full max-w-md">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4">
@@ -186,7 +186,7 @@ function ResetPassword() {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-purple-200 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-main/10 to-seventh/10 flex items-center justify-center">
         <div className="bg-white rounded-xl shadow-xl p-8 w-full max-w-md">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
@@ -200,7 +200,7 @@ function ResetPassword() {
             </p>
             <button
               onClick={goToLogin}
-              className="w-full py-3 px-4 bg-gradient-to-r from-[#4419cd] to-[#6d28d9] text-white font-semibold rounded-lg hover:opacity-90 transition-all"
+              className="w-full py-3 px-4 bg-gradient-to-r from-second to-seventh text-white font-semibold rounded-lg hover:opacity-90 transition-all"
             >
               {ENGLISH_TEXT.goToLogin}
             </button>
@@ -211,10 +211,10 @@ function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-main/10 to-seventh/10 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
         {/* Header */}
-        <div className="p-6 border-b bg-gradient-to-r from-[#4419cd] to-[#6d28d9] text-white">
+        <div className="p-6 border-b bg-gradient-to-r from-second to-seventh text-white">
           <div className="text-center">
             <FiLock className="mx-auto h-8 w-8 mb-2" />
             <h2 className="text-2xl font-bold">{ENGLISH_TEXT.title}</h2>
@@ -310,7 +310,7 @@ function ResetPassword() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className={`w-full py-3 px-4 bg-gradient-to-r from-[#4419cd] to-[#6d28d9] text-white font-semibold rounded-lg shadow-md transition-all
+                className={`w-full py-3 px-4 bg-sixth text-white font-semibold rounded-lg shadow-md transition-all
                   hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 mt-6
                   ${isLoading ? "opacity-80 cursor-wait" : ""}`}
                 disabled={isLoading}
