@@ -378,7 +378,7 @@ function Header() {
                   className="rounded-full w-10 h-10 border-2 border-[#7338f1] hover:border-purple-300 transition-colors duration-200"
                 />
               ) : (
-                <div className="bg-gradient-to-br from-[#7338f1] to-purple-600 h-10 w-10 flex items-center justify-center rounded-full relative shadow-md hover:shadow-lg transition-shadow duration-200">
+                <div className="bg-gradient-to-br from-main to-main h-10 w-10 flex items-center justify-center rounded-full relative shadow-md hover:shadow-lg transition-shadow duration-200">
                   <span className="text-xl text-white font-medium">
                     {userInfo?.email && userInfo.email.charAt(0).toUpperCase()}
                   </span>
