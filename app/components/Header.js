@@ -179,14 +179,6 @@ function Header() {
   // Dots menu data for non-logged in users
   const DotsMenuData = [
     {
-      name: "FAQs",
-      callback: (e) => {
-        e.stopPropagation();
-        setShowDotsMenu(false);
-        router.push("/faqs");
-      },
-    },
-    {
       name: "Our Story",
       callback: (e) => {
         e.stopPropagation();
@@ -208,6 +200,33 @@ function Header() {
         e.stopPropagation();
         setShowDotsMenu(false);
         handleSignup();
+      },
+    },
+    {
+      name: "For Car wash Partners",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        router.push("/car-wash-partners");
+      },
+    },
+  ];
+
+  const LoggedInDotsMenuData = [
+    {
+      name: "Our Story",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        router.push("/our-story");
+      },
+    },
+    {
+      name: "Log out",
+      callback: (e) => {
+        e.stopPropagation();
+        setShowDotsMenu(false);
+        logout();
       },
     },
     {
@@ -248,21 +267,6 @@ function Header() {
             className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
           >
             Orders
-          </button>
-
-          {/* Profile and Logout */}
-          <Link
-            href="/profile"
-            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
-          >
-            Profile
-          </Link>
-
-          <button
-            onClick={logout}
-            className="text-white ml-3 font-medium transition-colors duration-200 px-3 py-2 rounded-md"
-          >
-            Logout
           </button>
         </>
       ) : (
@@ -362,10 +366,11 @@ function Header() {
           {/* User Avatar for logged in users */}
           {userInfo && (
             <div
-              className="cursor-pointer relative"
+              className="cursor-pointer relative flex"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsContextMenuVisible(true);
+                setShowDotsMenu(false);
               }}
               title="Account Settings"
             >
@@ -384,7 +389,42 @@ function Header() {
                   </span>
                 </div>
               )}
+
+              <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowDotsMenu(!showDotsMenu);
+              }}
+              className="flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-200 ml-3"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                color="#fff"
+              >
+                <circle cx="12" cy="6" r="2" fill="currentColor" />
+                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                <circle cx="12" cy="18" r="2" fill="currentColor" />
+              </svg>
+            </button>
+            {showDotsMenu && (
+              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                {LoggedInDotsMenuData.map((item, index) => (
+                  <button
+                    key={index}
+                    onClick={item.callback}
+                    className="w-full text-left px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-second transition-colors duration-200 font-medium"
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            )}
             </div>
+            
           )}
         </nav>
 
@@ -751,7 +791,7 @@ function Header() {
                       {userInfo?.fullName || userInfo?.email}
                     </p>
                     <p className="text-[12px] text-black">
-                      {isSeller ? "Beauty Expert" : "Member"}
+                      {isSeller ? "Partner" : "Member"}
                     </p>
                   </div>
                 </div>
@@ -780,6 +820,15 @@ function Header() {
                 >
                   Locations
                 </button>
+                  <button
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        router.push("/our-story");
+                      }}
+                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                    >
+                      Our Story
+                    </button>
 
                 {userInfo ? (
                   <>
@@ -858,7 +907,7 @@ function Header() {
                         handleLogin();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-white bg-second rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
                       Log in
                     </button>
@@ -868,7 +917,7 @@ function Header() {
                         handleSignup();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-white bg-second rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
                       Sign up
                     </button>
@@ -878,7 +927,7 @@ function Header() {
                         setIsMobileMenuOpen(false);
                         router.push("/car-wash-partners");
                       }}
-                      className="block w-full text-left px-4 py-3 bg-second text-white  rounded-lg transition-colors duration-200 font-medium shadow-md"
+                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
                       For Car wash Partners
                     </button>
