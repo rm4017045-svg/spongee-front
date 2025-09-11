@@ -5,8 +5,8 @@ function ContextMenu({ data }) {
   const router = useRouter();
   return (
     <div
-      className={`z-10  bg-white divide-y divide-gray-100  shadow-2xl border border-gray-600 w-44
-      fixed right-5 top-20 
+      className={`z-10  bg-white divide-y divide-gray-100 shadow-2xl w-44
+      fixed right-5 top-20 rounded-xl 
       `}
     >
       <ul className="py-2 text-sm text-gray-700 ">

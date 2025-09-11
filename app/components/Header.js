@@ -229,13 +229,13 @@ function Header() {
             <>
               <Link
                 href="/seller/gigs/create"
-                className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+                className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
               >
                 Create Service
               </Link>
               <Link
                 href="/seller/gigs"
-                className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+                className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
               >
                 My Services
               </Link>
@@ -245,7 +245,7 @@ function Header() {
           {/* Orders link for both seller and buyer */}
           <button
             onClick={handleOrdersNavigate}
-            className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
           >
             Orders
           </button>
@@ -253,14 +253,14 @@ function Header() {
           {/* Profile and Logout */}
           <Link
             href="/profile"
-            className="text-black hover:text-black font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-50"
+            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
           >
             Profile
           </Link>
 
           <button
             onClick={logout}
-            className="text-white bg-second ml-3 font-medium transition-colors duration-200 px-3 py-2 rounded-md hover:bg-purple-600"
+            className="text-white ml-3 font-medium transition-colors duration-200 px-3 py-2 rounded-md"
           >
             Logout
           </button>
@@ -706,7 +706,7 @@ function Header() {
           >
             <div className="p-6">
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-2xl font-bold text-black">Menu</h2>
+                <h2 className="text-2xl font-bold text-main">Menu</h2>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="p-2 hover:bg-purple-50 rounded-full transition-colors duration-200"
@@ -739,7 +739,7 @@ function Header() {
                       className="rounded-full border-2 border-purple-200"
                     />
                   ) : (
-                    <div className="bg-gradient-to-br from-[#7338f1] to-purple-600 h-12 w-12 flex items-center justify-center rounded-full shadow-md">
+                    <div className="bg-gradient-to-br from-second to-seventh h-12 w-12 flex items-center justify-center rounded-full shadow-md">
                       <span className="text-xl text-white font-medium">
                         {userInfo?.email &&
                           userInfo.email.charAt(0).toUpperCase()}
@@ -747,10 +747,10 @@ function Header() {
                     </div>
                   )}
                   <div>
-                    <p className="font-medium text-gray-800">
+                    <p className="text-[13px] text-gray-800">
                       {userInfo?.fullName || userInfo?.email}
                     </p>
-                    <p className="text-sm text-black">
+                    <p className="text-[12px] text-black">
                       {isSeller ? "Beauty Expert" : "Member"}
                     </p>
                   </div>
@@ -825,7 +825,7 @@ function Header() {
                         logout();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 bg-purple-500 text-white hover:bg-purple-400 rounded-lg transition-colors duration-200 font-medium"
+                      className="block w-full text-left px-4 py-3  text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
                       Logout
                     </button>

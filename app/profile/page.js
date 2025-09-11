@@ -7,7 +7,14 @@ import axios from "axios";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { FiUser, FiMail, FiPhone, FiEdit2, FiCheck, FiCamera } from "react-icons/fi";
+import {
+  FiUser,
+  FiMail,
+  FiPhone,
+  FiEdit2,
+  FiCheck,
+  FiCamera,
+} from "react-icons/fi";
 import Spinner from "../components/ui/Spinner";
 
 function Profile() {
@@ -121,7 +128,9 @@ function Profile() {
       setImageError(false);
       setErrorMessage("");
     } else {
-      setErrorMessage("Please choose an image in GIF, JPEG, PNG, or WebP format");
+      setErrorMessage(
+        "Please choose an image in GIF, JPEG, PNG, or WebP format"
+      );
     }
   };
 
@@ -185,10 +194,15 @@ function Profile() {
       });
 
       // Show success notification
-      showNotificationMessage("Your profile has been updated successfully!", "success");
+      showNotificationMessage(
+        "Your profile has been updated successfully!",
+        "success"
+      );
     } catch (err) {
       console.error("Profile update error:", err);
-      setErrorMessage(err.message || "An error occurred while updating the profile");
+      setErrorMessage(
+        err.message || "An error occurred while updating the profile"
+      );
       // Show error notification
       showNotificationMessage(
         err.message || "An error occurred while updating the profile",
@@ -211,7 +225,7 @@ function Profile() {
   const shouldShowImage = imageSrc && isValidImageUrl(imageSrc) && !imageError;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-100 py-16 px-4 sm:px-6">
+    <div className="min-h-screen bg-gradient-to-br from-main/10 to-seventh/10 py-16 px-4 sm:px-6">
       {/* Notification Toast */}
       {showNotification && (
         <div
@@ -221,9 +235,7 @@ function Profile() {
         >
           <div
             className={`rounded-lg shadow-lg px-6 py-4 text-white flex items-center ${
-              notification.type === "success"
-                ? "bg-green-500"
-                : "bg-red-500"
+              notification.type === "success" ? "bg-green-500" : "bg-red-500"
             }`}
           >
             <FiCheck className="mr-2 text-xl" />
@@ -234,17 +246,15 @@ function Profile() {
 
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
-            Profile
-          </h1>
-          <p className="mt-2 text-gray-600">
+          <h1 className="text-3xl md:text-4xl font-bold text-main">Profile</h1>
+          <p className="mt-2 text-gray-700">
             Complete your profile to take advantage of all features
           </p>
         </div>
 
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
           {/* Profile Header */}
-          <div className="bg-gradient-to-r from-[#4419cd] to-[#6d28d9] p-6 md:p-8">
+          <div className="bg-gradient-to-r from-second to-seventh p-6 md:p-8">
             <div className="flex flex-col md:flex-row items-center">
               <div
                 className="relative mb-4 md:mb-0 md:mr-6 cursor-pointer group"
@@ -263,7 +273,7 @@ function Profile() {
                       priority
                     />
                   ) : (
-                    <div className="w-full h-full bg-purple-400 flex items-center justify-center">
+                    <div className="w-full h-full bg-seventh flex items-center justify-center">
                       <span className="text-5xl text-white font-bold">
                         {userInfo?.email?.[0]?.toUpperCase() || "U"}
                       </span>
@@ -297,7 +307,10 @@ function Profile() {
                 <h2 className="text-2xl font-bold text-white">
                   {data.fullName || "Username"}
                 </h2>
-                <p className="text-indigo-100 mt-1">@{data.userName}</p>
+                {data.userName && (
+                  <p className="text-indigo-100 mt-1">@{data.userName}</p>
+                )}
+
                 <div className="mt-3 flex flex-wrap justify-center md:justify-start gap-2">
                   <div className="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm text-black flex items-center">
                     <FiMail className="mr-1" />
@@ -380,9 +393,7 @@ function Profile() {
               </div>
 
               <div className="space-y-1">
-                <label className="block text-gray-700 font-medium">
-                  Role
-                </label>
+                <label className="block text-gray-700 font-medium">Role</label>
                 <div className="p-3 border border-gray-300 rounded-lg">
                   <div className="flex items-center">
                     <input
@@ -432,7 +443,7 @@ function Profile() {
                 className={`px-6 py-3 rounded-lg font-medium text-white flex items-center ${
                   isLoading
                     ? "bg-gray-400"
-                    : "bg-indigo-600 hover:bg-indigo-700 transition"
+                    : "bg-fourth hover:bg-fifth transition"
                 }`}
               >
                 {isLoading ? (
