@@ -12,12 +12,26 @@ import { reducerCases } from "../context/constants";
 import { useRouter } from "next/navigation";
 import { useLogout } from "../hooks/useLogout";
 import AuthModals from "./AuthModals";
+import {
+  RiInformationLine,
+  RiMapPinLine,
+  RiQuestionLine,
+  RiBookOpenLine,
+  RiLoginBoxLine,
+  RiUserAddLine,
+  RiCarWashingLine,
+  RiServiceLine,
+  RiListCheck,
+  RiUserLine,
+  RiLogoutBoxLine,
+  RiCloseLine,
+} from "react-icons/ri";
 
 function Header() {
   const [cookies] = useCookies();
   const router = useRouter();
   const [navFixed, setNavFixed] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const [showLocations, setShowLocations] = useState(false);
@@ -330,15 +344,15 @@ function Header() {
               className="cursor-pointer"
             />
           </Link>
-          <span className="text-3xl text-white font-medium ml-3 [letter-spacing:1px] pb-1">spongee</span>
+          <span className="text-3xl text-white font-medium ml-3 [letter-spacing:1px] pb-1">
+            spongee
+          </span>
         </div>
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6">
           {/* How it Works Button */}
-          <button
-            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
-          >
+          <button className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md">
             About us
           </button>
           <button
@@ -355,9 +369,7 @@ function Header() {
           >
             Locations
           </button>
-          <button
-            className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md"
-          >
+          <button className="text-white font-medium transition-colors duration-200 px-3 py-2 rounded-md">
             FAQs
           </button>
 
@@ -391,40 +403,39 @@ function Header() {
               )}
 
               <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowDotsMenu(!showDotsMenu);
-              }}
-              className="flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-200 ml-3"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                color="#fff"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowDotsMenu(!showDotsMenu);
+                }}
+                className="flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-200 ml-3"
               >
-                <circle cx="12" cy="6" r="2" fill="currentColor" />
-                <circle cx="12" cy="12" r="2" fill="currentColor" />
-                <circle cx="12" cy="18" r="2" fill="currentColor" />
-              </svg>
-            </button>
-            {showDotsMenu && (
-              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
-                {LoggedInDotsMenuData.map((item, index) => (
-                  <button
-                    key={index}
-                    onClick={item.callback}
-                    className="w-full text-left px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-second transition-colors duration-200 font-medium"
-                  >
-                    {item.name}
-                  </button>
-                ))}
-              </div>
-            )}
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  color="#fff"
+                >
+                  <circle cx="12" cy="6" r="2" fill="currentColor" />
+                  <circle cx="12" cy="12" r="2" fill="currentColor" />
+                  <circle cx="12" cy="18" r="2" fill="currentColor" />
+                </svg>
+              </button>
+              {showDotsMenu && (
+                <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                  {LoggedInDotsMenuData.map((item, index) => (
+                    <button
+                      key={index}
+                      onClick={item.callback}
+                      className="w-full text-left px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-second transition-colors duration-200 font-medium"
+                    >
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-            
           )}
         </nav>
 
@@ -751,19 +762,7 @@ function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="p-2 hover:bg-purple-50 rounded-full transition-colors duration-200"
                 >
-                  <svg
-                    className="w-6 h-6 text-black"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    ></path>
-                  </svg>
+                  <RiCloseLine className="w-6 h-6 text-black" />
                 </button>
               </div>
 
@@ -797,16 +796,17 @@ function Header() {
                 </div>
               )}
 
-              {/* Mobile Navigation Links */}
-              <nav className="space-y-4 mt-20 text-center">
+              {/* Mobile Navigation Links with Icons */}
+              <nav className="space-y-2 mt-20">
                 {/* Mobile How it Works */}
                 <button
                   onClick={() => {
                     setShowHowItWorks(true);
                     setIsMobileMenuOpen(false);
                   }}
-                  className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                  className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                 >
+                  <RiInformationLine className="w-5 h-5 mr-3 text-second" />
                   How it Works
                 </button>
 
@@ -816,19 +816,11 @@ function Header() {
                     setShowLocations(true);
                     setIsMobileMenuOpen(false);
                   }}
-                  className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                  className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                 >
+                  <RiMapPinLine className="w-5 h-5 mr-3 text-second" />
                   Locations
                 </button>
-                  <button
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        router.push("/our-story");
-                      }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
-                    >
-                      Our Story
-                    </button>
 
                 {userInfo ? (
                   <>
@@ -836,16 +828,18 @@ function Header() {
                       <>
                         <Link
                           href="/seller/gigs/create"
-                          className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                          className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
+                          <RiServiceLine className="w-5 h-5 mr-3 text-second" />
                           Create Service
                         </Link>
                         <Link
                           href="/seller/gigs"
-                          className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                          className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
+                          <RiListCheck className="w-5 h-5 mr-3 text-second" />
                           My Services
                         </Link>
                       </>
@@ -856,16 +850,18 @@ function Header() {
                         handleOrdersNavigate();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
+                      <RiListCheck className="w-5 h-5 mr-3 text-second" />
                       Orders
                     </button>
 
                     <Link
                       href="/profile"
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
+                      <RiUserLine className="w-5 h-5 mr-3 text-second" />
                       Profile
                     </Link>
 
@@ -874,8 +870,9 @@ function Header() {
                         logout();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3  text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
+                      <RiLogoutBoxLine className="w-5 h-5 mr-3 text-second" />
                       Logout
                     </button>
                   </>
@@ -887,8 +884,9 @@ function Header() {
                         setIsMobileMenuOpen(false);
                         router.push("/faqs");
                       }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
+                      <RiQuestionLine className="w-5 h-5 mr-3 text-second" />
                       FAQs
                     </button>
 
@@ -897,8 +895,9 @@ function Header() {
                         setIsMobileMenuOpen(false);
                         router.push("/our-story");
                       }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
+                      <RiBookOpenLine className="w-5 h-5 mr-3 text-second" />
                       Our Story
                     </button>
 
@@ -907,8 +906,9 @@ function Header() {
                         handleLogin();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
+                      <RiLoginBoxLine className="w-5 h-5 mr-3 text-second" />
                       Log in
                     </button>
 
@@ -917,8 +917,9 @@ function Header() {
                         handleSignup();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
+                      <RiUserAddLine className="w-5 h-5 mr-3 text-second" />
                       Sign up
                     </button>
 
@@ -927,9 +928,10 @@ function Header() {
                         setIsMobileMenuOpen(false);
                         router.push("/car-wash-partners");
                       }}
-                      className="block w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
+                      className="flex items-center w-full text-left px-4 py-3 text-black hover:bg-purple-50 rounded-lg transition-colors duration-200 font-medium"
                     >
-                      For Car wash Partners
+                      <RiCarWashingLine className="w-5 h-5 mr-3 text-second" />
+                      For Car Wash Partners
                     </button>
                   </>
                 )}
